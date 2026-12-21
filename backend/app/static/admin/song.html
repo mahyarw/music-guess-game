@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Song Detail</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: 0.25rem; }
+  .meta { color: #666; margin-bottom: 1rem; }
+  audio { width: 100%; margin: 1rem 0; }
+  .player-info { font-family: monospace; font-size: 1.1rem; padding: 0.5rem; background: #f5f5f5; border-radius: 6px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 1rem; }
+  .shortcuts { font-size: 0.85rem; color: #666; margin-bottom: 1rem; line-height: 1.8; }
+  kbd { background: #eee; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; font-family: monospace; }
+  form { background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; }
+  .form-row { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; }
+  .form-row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+  input, select { padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+  button { padding: 0.5rem 1rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+  button:hover { background: #1d4ed8; }
+  button.danger { background: #dc2626; }
+  button.danger:hover { background: #b91c1c; }
+  button.secondary { background: #6b7280; }
+  button.secondary:hover { background: #4b5563; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+  .badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.8rem; }
+  .badge.easy { background: #d1fae5; color: #065f46; }
+  .badge.medium { background: #fef3c7; color: #92400e; }
+  .badge.hard { background: #fee2e2; color: #991b1b; }
+  .badge.inactive { background: #e5e7eb; color: #6b7280; text-decoration: line-through; }
+  .actions { display: flex; gap: 0.5rem; }
+  .preview-btn { padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #10b981; }
+  .preview-btn:hover { background: #059669; }
+  .seek-wrap { margin: 0.5rem 0 1rem; }
+  .seek-times { display: flex; justify-content: space-between; font-family: monospace; font-size: 0.9rem; color: #444; }
+  #seek-bar { width: 100%; }
+</style>
+</head>
+<body>
+  <a href="/admin">← Back to list</a>
+  <h1 id="title">Loading...</h1>
+  <div class="meta" id="meta"></div>
+
+  <audio id="audio" controls preload="auto"></audio>
+
+  <div class="seek-wrap">
+    <input type="range" id="seek-bar" min="0" max="0" step="0.01" value="0">
+    <div class="seek-times">
+      <span id="seek-current">0.00s</span>
+      <span id="seek-duration">0.00s</span>
+    </div>
+  </div>
+
+  <div class="player-info">
+    <span>Current: <span id="current-time">0.000</span>s</span>
+    <button id="mark-btn" style="padding: 0.25rem 0.75rem; font-size: 0.85rem; background: #10b981;">Mark Current Time (M)</button>
+  </div>
+  <div class="shortcuts">
+    <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> ±1s · <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> ±0.1s · <kbd>M</kbd> mark
+  </div>
+
+  <form id="add-form">
+    <div class="form-row">
+      <label>Start (s)
+        <input type="number" id="start-sec" step="0.1" min="0" required style="width:120px">
+      </label>
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="easy">easy</option>
+          <option value="medium" selected>medium</option>
+          <option value="hard">hard</option>
+        </select>
+      </label>
+      <label>Label
+        <input type="text" id="label" placeholder="chorus / intro / hook" style="width:180px">
+      </label>
+      <button type="submit">Add Start Point</button>
+    </div>
+  </form>
+
+  <h3>Existing Start Points</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Start (s)</th><th>Difficulty</th><th>Label</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="sp-tbody"></tbody>
+  </table>
+
+<script>
+const params = new URLSearchParams(location.search);
+const songId = params.get('id');
+const audio = document.getElementById('audio');
+const currentTimeEl = document.getElementById('current-time');
+const seekBar = document.getElementById('seek-bar');
+const seekCurrent = document.getElementById('seek-current');
+const seekDuration = document.getElementById('seek-duration');
+let song = null;
+let isDragging = false;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadSong() {
+  const res = await fetch(`/api/admin/songs/${songId}`);
+  if (!res.ok) { alert('Song not found'); return; }
+  song = await res.json();
+  document.getElementById('title').textContent = song.title;
+  document.getElementById('meta').textContent =
+    `${song.artist} · ${song.year ?? '?'} · ${song.genre ?? '?'} · ${song.duration_sec ?? '?'}s`;
+  const filename = song.file_path.split('/').pop();
+  audio.src = '/audio/' + encodeURIComponent(filename);
+  renderStartPoints();
+}
+
+function renderStartPoints() {
+  const tbody = document.getElementById('sp-tbody');
+  tbody.innerHTML = '';
+  const sorted = [...song.start_points].sort((a, b) => a.start_sec - b.start_sec);
+  for (const sp of sorted) {
+    const tr = document.createElement('tr');
+    const statusBadge = sp.is_active
+      ? '<span class="badge easy">active</span>'
+      : '<span class="badge inactive">inactive</span>';
+    tr.innerHTML = `
+      <td>${sp.id}</td>
+      <td>${sp.start_sec.toFixed(2)}</td>
+      <td><span class="badge ${sp.difficulty}">${sp.difficulty}</span></td>
+      <td>${escapeHtml(sp.label ?? '')}</td>
+      <td>${statusBadge}</td>
+      <td>
+        <div class="actions">
+          <button class="preview-btn" data-sec="${sp.start_sec}">0.1s</button>
+          <button class="secondary toggle-btn" data-id="${sp.id}" data-active="${sp.is_active}">
+            ${sp.is_active ? 'Disable' : 'Enable'}
+          </button>
+          <button class="danger del-btn" data-id="${sp.id}">Delete</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  }
+  document.querySelectorAll('.preview-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      audio.currentTime = parseFloat(btn.dataset.sec);
+      audio.play();
+      setTimeout(() => audio.pause(), 100);
+    });
+  });
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const active = btn.dataset.active === 'true';
+      await fetch(`/api/admin/start-points/${btn.dataset.id}`, {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({is_active: !active})
+      });
+      await loadSong();
+    });
+  });
+  document.querySelectorAll('.del-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('Delete this start point?')) return;
+      await fetch(`/api/admin/start-points/${btn.dataset.id}`, {method: 'DELETE'});
+      await loadSong();
+    });
+  });
+}
+
+// --- Audio events ---
+audio.addEventListener('loadedmetadata', () => {
+  if (isFinite(audio.duration)) {
+    seekBar.max = audio.duration;
+    seekDuration.textContent = audio.duration.toFixed(2) + 's';
+  }
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (!isDragging) {
+    seekBar.value = audio.currentTime;
+  }
+  const t = audio.currentTime.toFixed(2) + 's';
+  seekCurrent.textContent = t;
+  currentTimeEl.textContent = audio.currentTime.toFixed(3);
+});
+
+// --- Custom seek bar ---
+seekBar.addEventListener('mousedown', () => { isDragging = true; });
+seekBar.addEventListener('touchstart', () => { isDragging = true; });
+
+seekBar.addEventListener('input', () => {
+  const t = parseFloat(seekBar.value);
+  seekCurrent.textContent = t.toFixed(2) + 's';
+  if (isFinite(t) && t >= 0 && t <= audio.duration) {
+    audio.currentTime = t;
+  }
+});
+
+seekBar.addEventListener('change', () => {
+  const t = parseFloat(seekBar.value);
+  if (isFinite(t) && t >= 0 && t <= audio.duration) {
+    audio.currentTime = t;
+  }
+  isDragging = false;
+});
+
+// Mark current time button
+document.getElementById('mark-btn').addEventListener('click', () => {
+  document.getElementById('start-sec').value = audio.currentTime.toFixed(2);
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    audio.paused ? audio.play() : audio.pause();
+  } else if (e.code === 'ArrowLeft') {
+    e.preventDefault();
+    audio.currentTime = Math.max(0, audio.currentTime - (e.shiftKey ? 0.1 : 1));
+  } else if (e.code === 'ArrowRight') {
+    e.preventDefault();
+    audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (e.shiftKey ? 0.1 : 1));
+  } else if (e.code === 'KeyM') {
+    e.preventDefault();
+    document.getElementById('start-sec').value = audio.currentTime.toFixed(2);
+  }
+});
+
+// Add form submit
+document.getElementById('add-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    start_sec: parseFloat(document.getElementById('start-sec').value),
+    difficulty: document.getElementById('difficulty').value,
+    label: document.getElementById('label').value.trim() || null,
+  };
+  const res = await fetch(`/api/admin/songs/${songId}/start-points`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    alert('Error: ' + (err.detail || 'unknown'));
+    return;
+  }
+  document.getElementById('label').value = '';
+  await loadSong();
+});
+
+loadSong();
+</script>
+</body>
+</html>

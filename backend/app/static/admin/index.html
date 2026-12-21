@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Songs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: 1rem; }
+  .filters { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+  .badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.8rem; }
+  .badge.ok { background: #d1fae5; color: #065f46; }
+  .badge.warn { background: #fef3c7; color: #92400e; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .filter-btn { padding: 0.4rem 0.8rem; border: 1px solid #ccc; background: white; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+  .filter-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+</style>
+</head>
+<body>
+  <h1>🎵 Songs Admin</h1>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="review">Needs start points</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Title</th><th>Artist</th><th>Year</th><th>Genre</th><th>Start Points</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+<script>
+let currentFilter = 'all';
+async function load() {
+  const url = currentFilter === 'review' ? '/api/admin/songs?needs_review=true' : '/api/admin/songs';
+  const res = await fetch(url);
+  const songs = await res.json();
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+  for (const s of songs) {
+    const tr = document.createElement('tr');
+    const badge = s.start_points_count > 0
+      ? `<span class="badge ok">${s.start_points_count}</span>`
+      : `<span class="badge warn">0</span>`;
+    tr.innerHTML = `
+      <td>${s.id}</td>
+      <td>${escapeHtml(s.title)}</td>
+      <td>${escapeHtml(s.artist)}</td>
+      <td>${s.year ?? '?'}</td>
+      <td>${escapeHtml(s.genre ?? '?')}</td>
+      <td>${badge}</td>
+      <td><a href="/admin/song?id=${s.id}">Edit →</a></td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    load();
+  });
+});
+load();
+</script>
+</body>
+</html>
