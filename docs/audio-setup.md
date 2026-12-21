@@ -2,11 +2,11 @@
 
 ## Where to put MP3 files
 
-Place all MP3 files in `backend/public/audio/`. The folder is `.gitignore`d, so files must be obtained separately.
+Place all MP3 files in `backend/public/audio/`. This folder is `.gitignore`d, so files must be obtained separately.
 
 ## Metadata
 
-The importer reads metadata from the MP3 ID3 tags using `mutagen`:
+The importer reads metadata from MP3 ID3 tags using `mutagen`:
 - `title`, `artist`, `year`, `genre`
 
 If a field is missing in the file, the importer will warn you.

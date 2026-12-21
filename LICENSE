@@ -1,0 +1,18 @@
+
+### ۴.۳ فایل `LICENSE`
+
+اگر بعداً مخزن را عمومی کردید، یک `LICENSE` با MIT بساز. محتوای استاندارد MIT را می‌توانی از [choosealicense.com](https://choosealicense.com/licenses/mit/) کپی کنی. نام و سال را با نام خودتان عوض کن.
+
+### ۴.۴ فایل `backend/requirements.txt` (نسخه‌ی اولیه)
+
+```txt
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+sqlalchemy==2.0.36
+pydantic==2.10.0
+pydantic-settings==2.6.0
+python-multipart==0.0.12
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+mutagen==1.47.0
+websockets==14.1
