@@ -5,7 +5,8 @@ from fastapi.responses import FileResponse
 
 from .database import Base, engine
 from . import models  # noqa: register models
-from .routers import admin
+from .routers import admin, game
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -20,6 +21,8 @@ app.mount("/audio", StaticFiles(directory=AUDIO_DIR), name="audio")
 
 # Admin API
 app.include_router(admin.router, prefix="/api/admin")
+
+app.include_router(game.router, prefix="/api/game")
 
 
 @app.get("/")
