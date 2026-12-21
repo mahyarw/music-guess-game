@@ -27,3 +27,15 @@ export interface SearchResult {
   artist: string;
   year: number | null;
 }
+
+export interface SongResult {
+  songId: number;
+  title: string;
+  artist: string;
+  year: number | null;
+  correct: boolean;
+  skipped: boolean;
+  earned: number;
+  clipLength: number;
+  wrongGuesses: number;
+}
