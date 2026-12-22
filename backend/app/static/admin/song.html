@@ -69,6 +69,23 @@
   .inline-select.diff-medium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
   .inline-select.diff-hard { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
+  .inline-input {
+    width: 100px;
+    padding: 0.28rem 0.45rem;
+    font-size: 0.85rem;
+    font-family: monospace;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: white;
+    text-align: right;
+  }
+  .inline-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
   .row-toast {
     position: fixed;
     bottom: 1.5rem;
@@ -160,7 +177,7 @@
 
   <h3>Existing Start Points</h3>
   <p style="color:#666; font-size:0.85rem; margin:0.25rem 0 0;">
-    Change Difficulty or Section directly from the dropdowns — it saves automatically.
+    Edit Start, Difficulty, or Section directly — it saves automatically.
   </p>
   <table>
     <thead>
@@ -242,12 +259,18 @@ function renderStartPoints() {
       </select>
     `;
 
+    const startInput = `
+      <input type="number" class="inline-input" data-id="${sp.id}" data-field="start_sec"
+             data-original="${sp.start_sec}" value="${sp.start_sec.toFixed(2)}"
+             step="0.01" min="0">
+    `;
+
     tr.innerHTML = `
       <td>${sp.id}</td>
-      <td>${sp.start_sec.toFixed(2)}</td>
+      <td>${startInput}</td>
       <td>${diffSelect}</td>
       <td>${labelSelect}</td>
-      <td>${statusBadge}</td>
+      <td class="status-cell">${statusBadge}</td>
       <td>
         <div class="actions">
           <button class="preview-btn" data-sec="${sp.start_sec}">0.1s</button>
@@ -276,13 +299,13 @@ function renderStartPoints() {
   document.querySelectorAll('.nudge-back').forEach(btn => {
     btn.addEventListener('click', async () => {
       const newSec = Math.max(0, parseFloat(btn.dataset.sec) - 0.05);
-      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) });
+      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) }, btn);
     });
   });
   document.querySelectorAll('.nudge-fwd').forEach(btn => {
     btn.addEventListener('click', async () => {
       const newSec = parseFloat(btn.dataset.sec) + 0.05;
-      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) });
+      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) }, btn);
     });
   });
 
@@ -300,9 +323,32 @@ function renderStartPoints() {
         body[field] = value;
       }
       const ok = await patchStartPoint(id, body, sel);
-      if (!ok) {
-        sel.value = original;
+      if (!ok) sel.value = original;
+    });
+  });
+
+  // Inline start_sec input
+  document.querySelectorAll('.inline-input').forEach(inp => {
+    inp.addEventListener('focus', () => inp.select());
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        inp.blur();
       }
+    });
+    inp.addEventListener('change', async () => {
+      const id = inp.dataset.id;
+      const original = parseFloat(inp.dataset.original);
+      const raw = inp.value.trim();
+      const val = parseFloat(raw);
+      if (raw === '' || isNaN(val) || val < 0) {
+        showToast('Invalid number', true);
+        inp.value = original.toFixed(2);
+        return;
+      }
+      if (Math.abs(val - original) < 0.001) return;
+      const ok = await patchStartPoint(id, { start_sec: parseFloat(val.toFixed(2)) }, inp);
+      if (!ok) inp.value = original.toFixed(2);
     });
   });
 
@@ -310,7 +356,7 @@ function renderStartPoints() {
   document.querySelectorAll('.toggle-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const active = btn.dataset.active === 'true';
-      await patchStartPoint(btn.dataset.id, { is_active: !active });
+      await patchStartPoint(btn.dataset.id, { is_active: !active }, btn);
     });
   });
 
@@ -324,7 +370,7 @@ function renderStartPoints() {
   });
 }
 
-async function patchStartPoint(id, body, selectEl) {
+async function patchStartPoint(id, body, triggerEl) {
   try {
     const res = await fetch(`/api/admin/start-points/${id}`, {
       method: 'PATCH',
@@ -337,14 +383,60 @@ async function patchStartPoint(id, body, selectEl) {
       return false;
     }
     const updated = await res.json();
-    if (selectEl) {
-      selectEl.dataset.original =
-        selectEl.dataset.field === 'difficulty'
-          ? updated.difficulty
-          : (updated.label ?? '');
+
+    // Update in-memory array
+    const idx = song.start_points.findIndex(sp => sp.id === updated.id);
+    if (idx >= 0) song.start_points[idx] = updated;
+
+    // Update row in place (do NOT re-render, so the row doesn't jump)
+    if (triggerEl) {
+      const row = triggerEl.closest('tr');
+      if (row) {
+        // All elements referencing start_sec
+        row.querySelectorAll('[data-sec]').forEach(el => {
+          el.dataset.sec = updated.start_sec;
+        });
+
+        // Start_sec input
+        const startInput = row.querySelector('.inline-input');
+        if (startInput) {
+          startInput.value = updated.start_sec.toFixed(2);
+          startInput.dataset.original = updated.start_sec;
+        }
+
+        // Difficulty select
+        const diffSel = row.querySelector('.inline-select[data-field="difficulty"]');
+        if (diffSel) {
+          diffSel.value = updated.difficulty;
+          diffSel.dataset.original = updated.difficulty;
+          diffSel.className = 'inline-select diff-' + updated.difficulty;
+        }
+
+        // Label select
+        const labelSel = row.querySelector('.inline-select[data-field="label"]');
+        if (labelSel) {
+          labelSel.value = updated.label ?? '';
+          labelSel.dataset.original = updated.label ?? '';
+        }
+
+        // Status cell (badge)
+        const statusCell = row.querySelector('.status-cell');
+        if (statusCell) {
+          statusCell.innerHTML = updated.is_active
+            ? '<span class="badge easy">active</span>'
+            : '<span class="badge inactive">inactive</span>';
+        }
+
+        // Toggle button text + data-active
+        const toggleBtn = row.querySelector('.toggle-btn');
+        if (toggleBtn) {
+          toggleBtn.dataset.active = String(updated.is_active);
+          toggleBtn.textContent = updated.is_active ? 'Disable' : 'Enable';
+        }
+      }
     }
+
     showToast('Saved ✓');
-    await loadSong(true);
     return true;
   } catch (e) {
     showToast('Network error: ' + e.message, true);
