@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "exported_at": "2026-12-22T15:14:34.336171Z",
+  "exported_at": "2026-12-22T15:28:10.176918Z",
   "songs": [
-    {
-      "file_path": "audio/20 Min - Lil Uzi Vert.mp3",
-      "title": "20 Min",
-      "artist": "Lil Uzi Vert",
-      "year": 2026,
-      "genre": "rap",
-      "duration_sec": 220.68,
-      "start_points": [
-        {
-          "start_sec": 0.45,
-          "difficulty": "medium",
-          "label": null,
-          "is_active": true
-        },
-        {
-          "start_sec": 105.23,
-          "difficulty": "medium",
-          "label": "verse",
-          "is_active": true
-        }
-      ]
-    },
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
       "title": "Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
@@ -269,6 +247,37 @@
           "is_active": true
         }
       ]
+    },
+    {
+      "file_path": "audio/20 Min - Lil Uzi Vert.mp3",
+      "title": "20 Min",
+      "artist": "Lil Uzi Vert",
+      "year": 2026,
+      "genre": "rap",
+      "duration_sec": 220.68,
+      "start_points": [
+        {
+          "start_sec": 0.45,
+          "difficulty": "medium",
+          "label": null,
+          "is_active": true
+        },
+        {
+          "start_sec": 105.23,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hiphopologist - Days Before Album.mp3",
+      "title": "Days Before Album",
+      "artist": "Hiphopologist",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 295.99,
+      "start_points": []
     }
   ]
 }
