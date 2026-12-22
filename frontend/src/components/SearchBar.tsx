@@ -65,10 +65,7 @@ export default function SearchBar({ onSelect, disabled }: Props) {
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') {
-      setOpen(false);
-      return;
-    }
+    if (e.key === 'Escape') { setOpen(false); return; }
     if (!open || results.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -85,15 +82,9 @@ export default function SearchBar({ onSelect, disabled }: Props) {
   return (
     <div ref={wrapperRef} className="search-wrapper">
       <div className="search-field">
-        <svg
-          className="search-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
+        <svg className="search-icon" viewBox="0 0 16 16">
+          <circle cx="7" cy="7" r="5" />
+          <path d="M11 11l4 4" />
         </svg>
         <input
           type="text"
@@ -125,9 +116,7 @@ export default function SearchBar({ onSelect, disabled }: Props) {
                     alt=""
                     className="sr-cover"
                     loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                   <span className="sr-cover-fallback">
                     {r.title.slice(0, 1).toUpperCase()}

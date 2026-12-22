@@ -71,11 +71,8 @@ export default function ArtistSearch({ value, onChange }: Props) {
 
   const handleInput = (val: string) => {
     setQuery(val);
-    if (val.trim() === '') {
-      onChange('');
-    } else if (value && val !== value) {
-      onChange('');
-    }
+    if (val.trim() === '') onChange('');
+    else if (value && val !== value) onChange('');
   };
 
   const clear = () => {
@@ -86,10 +83,7 @@ export default function ArtistSearch({ value, onChange }: Props) {
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') {
-      setOpen(false);
-      return;
-    }
+    if (e.key === 'Escape') { setOpen(false); return; }
     if (!open || results.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -104,7 +98,7 @@ export default function ArtistSearch({ value, onChange }: Props) {
   };
 
   return (
-    <div ref={wrapperRef} className="artist-search">
+    <div ref={wrapperRef} className="artist-search search-wrapper">
       <div className="search-field">
         <input
           type="text"
@@ -125,7 +119,7 @@ export default function ArtistSearch({ value, onChange }: Props) {
       </div>
 
       {open && results.length > 0 && (
-        <ul className="search-results artist-results">
+        <ul className="search-results">
           {results.map((r, i) => (
             <li key={r.artist}>
               <button
@@ -140,9 +134,7 @@ export default function ArtistSearch({ value, onChange }: Props) {
                     alt=""
                     className="sr-cover"
                     loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                   <span className="sr-cover-fallback">
                     {r.artist.slice(0, 1).toUpperCase()}

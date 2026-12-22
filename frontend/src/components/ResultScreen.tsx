@@ -34,7 +34,7 @@ export default function ResultScreen({ results, totalScore, runLength, onPlayAga
                 {r.artist}{r.year ? ` · ${r.year}` : ''}
               </div>
               <div className="rc-chips">
-                <span className="chip">{r.clipLength}s heard</span>
+                <span className="chip">{r.clipLength}s</span>
               </div>
             </div>
             <div className="rc-right">
@@ -47,7 +47,7 @@ export default function ResultScreen({ results, totalScore, runLength, onPlayAga
         ))}
       </div>
 
-      <button className="neon-btn big" onClick={onPlayAgain}>
+      <button className="result-play-again" onClick={onPlayAgain}>
         Play Again
       </button>
     </div>

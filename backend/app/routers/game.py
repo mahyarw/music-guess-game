@@ -17,11 +17,11 @@ router = APIRouter()
 
 AUDIO_DIR = (Path(__file__).resolve().parent.parent.parent / "public" / "audio").resolve()
 
-CLIP_STEPS = [0.1, 0.5, 1.0, 3.0, 5.0, 10.0, 20.0]
+CLIP_STEPS = [0.1, 0.5, 2.0, 8.0, 15.0]
 MAX_SCORE = 10000
 MIN_SCORE_AT_FULL = 3500
 
-PLAY_DURATION_OVERRIDES = {0.1: 0.3, 0.5: 0.7, 1.0: 1.8, 3.0: 4.0, 5.0: 7.0}
+PLAY_DURATION_OVERRIDES = {0.1: 0.3, 0.5: 0.8, 2.0: 2.5}
 
 
 def play_duration(step_sec: float) -> float:
@@ -176,15 +176,18 @@ def get_random_song(
     year_to: int | None = None,
     artist: str | None = None,
     difficulty: str | None = None,
-    exclude_ids: str | None = Query(None, description="Comma-separated song IDs to exclude"),
+    exclude_ids: str | None = Query(default=None, description="Comma-separated song IDs"),
     db: Session = Depends(get_db),
 ):
     exclude_set: set[int] = set()
+
     if exclude_ids:
         try:
-            exclude_set = {int(x.strip()) for x in exclude_ids.split(",") if x.strip()}
-        except ValueError:
-            pass
+            exclude_set.update(
+                int(x.strip()) for x in exclude_ids.split(",") if x.strip()
+            )
+        except ValueError as e:
+            print(f"[random-song] exclude_ids parse error: {e}")
 
     q = db.query(StartPoint).join(Song).filter(StartPoint.is_active == True)
 
@@ -195,7 +198,7 @@ def get_random_song(
     if year_to is not None:
         q = q.filter(Song.year <= to_gregorian_year(year_to))
     if exclude_set:
-        q = q.filter(~Song.id.in_(exclude_set))
+        q = q.filter(Song.id.notin_(list(exclude_set)))
     if difficulty:
         try:
             d = Difficulty(difficulty)

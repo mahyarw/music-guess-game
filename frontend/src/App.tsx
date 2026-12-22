@@ -6,6 +6,7 @@ import SearchBar from './components/SearchBar';
 import AudioVisualizer from './components/AudioVisualizer';
 import ResultScreen from './components/ResultScreen';
 import ArtistSearch from './components/ArtistSearch';
+import GenreDial from './components/GenreDial';
 
 interface Filters {
   genre: string;
@@ -29,14 +30,6 @@ interface Reveal {
   key: number;
 }
 
-function tierForIndex(i: number): string {
-  if (i === 0) return 'tier-green';
-  if (i <= 2) return 'tier-amber';
-  if (i <= 4) return 'tier-orange';
-  if (i <= 6) return 'tier-red';
-  return 'tier-purple';
-}
-
 function pickDifficultyForIndex(index: number): 'easy' | 'medium' | 'hard' {
   if (index < 5) return 'easy';
   if (index < 7) return 'medium';
@@ -47,6 +40,9 @@ function pickDifficultyForIndex(index: number): 'easy' | 'medium' | 'hard' {
   if (r < 0.95) return 'medium';
   return 'hard';
 }
+
+const PLAY_PATH = 'M4 5q0-7 6-3l32 20q4 4 0 8L10 50q-6 4-6-3z';
+const PAUSE_PATH = 'M6 4h11v44H6zM29 4h11v44H29z';
 
 export default function App() {
   const [scoreTable, setScoreTable] = useState<ScoreStep[]>([]);
@@ -63,17 +59,28 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [revealInfo, setRevealInfo] = useState<{ song: Song | null; correct: boolean; earned: number } | null>(null);
+  const [playKey, setPlayKey] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const pauseTimerRef = useRef<number | null>(null);
   const msgTimerRef = useRef<number | null>(null);
   const revealingRef = useRef(false);
   const playedSongIdsRef = useRef<number[]>([]);
+  const fetchingRef = useRef(false);
 
   useEffect(() => {
     fetchScoreTable().then(setScoreTable).catch(console.error);
     fetchGenres().then(setGenres).catch(console.error);
   }, []);
+
+  // Dynamic theme based on current song's difficulty (or setup selection)
+  useEffect(() => {
+    const theme =
+      gameState === 'playing' && currentSong
+        ? currentSong.start_point.difficulty || 'easy'
+        : filters.difficulty || 'easy';
+    document.body.dataset.difficulty = theme;
+  }, [gameState, currentSong, filters.difficulty]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -106,18 +113,9 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       const audio = audioRef.current;
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-      if (pauseTimerRef.current) {
-        window.clearTimeout(pauseTimerRef.current);
-        pauseTimerRef.current = null;
-      }
-      if (msgTimerRef.current) {
-        window.clearTimeout(msgTimerRef.current);
-        msgTimerRef.current = null;
-      }
+      if (audio) { audio.pause(); audio.currentTime = 0; }
+      if (pauseTimerRef.current) { window.clearTimeout(pauseTimerRef.current); pauseTimerRef.current = null; }
+      if (msgTimerRef.current) { window.clearTimeout(msgTimerRef.current); msgTimerRef.current = null; }
       revealingRef.current = false;
       setReveal(null);
       setRevealInfo(null);
@@ -132,6 +130,7 @@ export default function App() {
     const audio = audioRef.current;
     if (!audio) return;
     if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
+    setPlayKey((k) => k + 1);
     audio.currentTime = fromSec;
     audio.play().catch(console.error);
     pauseTimerRef.current = window.setTimeout(() => audio.pause(), durationSec * 1000);
@@ -140,16 +139,15 @@ export default function App() {
   const playContinuous = useCallback((fromSec: number) => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (pauseTimerRef.current) {
-      window.clearTimeout(pauseTimerRef.current);
-      pauseTimerRef.current = null;
-    }
+    if (pauseTimerRef.current) { window.clearTimeout(pauseTimerRef.current); pauseTimerRef.current = null; }
     audio.currentTime = fromSec;
     audio.play().catch(console.error);
   }, []);
 
   const loadSong = useCallback(
     async (index: number) => {
+      if (fetchingRef.current) return;
+      fetchingRef.current = true;
       try {
         const baseParams: Record<string, string | number | undefined> = {};
         if (filters.genre) baseParams.genre = filters.genre;
@@ -157,34 +155,39 @@ export default function App() {
         if (filters.yearTo) baseParams.year_to = parseInt(filters.yearTo);
         if (filters.artist) baseParams.artist = filters.artist;
 
-        const excludeIds = playedSongIdsRef.current;
-        if (excludeIds.length > 0) {
-          baseParams.exclude_ids = excludeIds.join(',');
-        }
-
         const userDifficulty = filters.difficulty;
-        const patternDifficulty = pickDifficultyForIndex(index);
-        const desiredDifficulty = userDifficulty || patternDifficulty;
+        const desiredDifficulty = userDifficulty || pickDifficultyForIndex(index);
 
-        let song: Song | null = null;
+        const fetchWith = async (
+          withDifficulty: boolean,
+          extraExclude: number[] = []
+        ): Promise<Song | null> => {
+          const allExclude = [...playedSongIdsRef.current, ...extraExclude];
+          const params: Record<string, string | number | undefined> = { ...baseParams };
+          if (withDifficulty && desiredDifficulty) params.difficulty = desiredDifficulty;
+          if (allExclude.length > 0) params.exclude_ids = allExclude.join(',');
+          try {
+            return await fetchRandomSong(params);
+          } catch (err: any) {
+            if (err?.response?.status === 404) return null;
+            throw err;
+          }
+        };
 
-        // Attempt 1: desired difficulty + exclude
-        try {
-          song = await fetchRandomSong({
-            ...baseParams,
-            difficulty: desiredDifficulty || undefined,
-          });
-        } catch (err: any) {
-          if (err?.response?.status !== 404) throw err;
+        let song: Song | null = await fetchWith(true);
+        if (!song && !userDifficulty) {
+          song = await fetchWith(false);
         }
 
-        // Attempt 2: if auto-difficulty, try any unplayed song
-        if (!song && !userDifficulty) {
-          try {
-            song = await fetchRandomSong(baseParams);
-          } catch (err: any) {
-            if (err?.response?.status !== 404) throw err;
+        let extraExclude: number[] = [];
+        let attempts = 0;
+        while (song && playedSongIdsRef.current.includes(song.id) && attempts < 5) {
+          extraExclude.push(song.id);
+          song = await fetchWith(true, extraExclude);
+          if (!song && !userDifficulty) {
+            song = await fetchWith(false, extraExclude);
           }
+          attempts++;
         }
 
         if (!song) {
@@ -192,21 +195,21 @@ export default function App() {
             alert('هیچ آهنگی با این فیلترها پیدا نشد');
             setGameState('setup');
           } else {
-            if (pauseTimerRef.current) {
-              window.clearTimeout(pauseTimerRef.current);
-              pauseTimerRef.current = null;
-            }
+            if (pauseTimerRef.current) { window.clearTimeout(pauseTimerRef.current); pauseTimerRef.current = null; }
             const audio = audioRef.current;
-            if (audio) {
-              audio.pause();
-              audio.currentTime = 0;
-            }
+            if (audio) { audio.pause(); audio.currentTime = 0; }
             setGameState('finished');
           }
           return;
         }
 
-        playedSongIdsRef.current = [...excludeIds, song.id];
+        if (playedSongIdsRef.current.includes(song.id)) {
+          setGameState('finished');
+          return;
+        }
+
+        playedSongIdsRef.current = [...playedSongIdsRef.current, song.id];
+
         setCurrentSong(song);
         setClipIndex(0);
         setMessage('');
@@ -223,6 +226,8 @@ export default function App() {
       } catch (e: any) {
         console.error(e);
         setMessage('خطا در بارگذاری آهنگ');
+      } finally {
+        fetchingRef.current = false;
       }
     },
     [filters, scoreTable, playRange]
@@ -231,10 +236,7 @@ export default function App() {
   const stopAudio = () => {
     clearTimers();
     const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-    }
+    if (audio) { audio.pause(); audio.currentTime = 0; }
   };
 
   const startRun = () => {
@@ -242,6 +244,7 @@ export default function App() {
     stopAudio();
     revealingRef.current = false;
     playedSongIdsRef.current = [];
+    fetchingRef.current = false;
     setTotalScore(0);
     setSongIndex(0);
     setResults([]);
@@ -348,67 +351,62 @@ export default function App() {
     finishSong(false, 0);
   };
 
+  const isLastStep = clipIndex >= scoreTable.length - 1;
+
+  const advanceOrGiveUp = () => {
+    if (reveal || revealingRef.current) return;
+    if (isLastStep) {
+      skipSong();
+    } else {
+      extendTo(clipIndex + 1);
+    }
+  };
+
   const currentWorth = scoreTable[clipIndex]?.score ?? 0;
   const clipLength = scoreTable[clipIndex]?.step_sec ?? 0.1;
+  const playSec = scoreTable[clipIndex]?.play_sec ?? 0.3;
 
   return (
     <div className="app" dir="ltr">
       <audio ref={audioRef} preload="auto" />
 
       {gameState === 'setup' && (
-        <div className="setup-screen">
+        <main>
           <div className="brand-wrap">
             <h1 className="brand">mahmadi</h1>
             <p className="brand-sub fa">اسم آهنگ رو سریع حدس بزن !</p>
           </div>
 
-          <div className="setup-card">
-            <div className="pill-row">
-              <button
-                type="button"
-                className="icon-pill"
-                title="همه ژانرها"
-                onClick={() => setFilters({ ...filters, genre: '' })}
-              >
-                ⇄
-              </button>
-              <span
-                className={`pill neutral fa ${filters.genre === '' ? 'active' : ''}`}
-                onClick={() => setFilters({ ...filters, genre: '' })}
-              >
-                همه ژانرها
-              </span>
-              {genres.slice(0, 6).map((g) => (
-                <span
-                  key={g}
-                  className={`pill neutral ${filters.genre === g ? 'active' : ''}`}
-                  onClick={() => setFilters({ ...filters, genre: g })}
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
-
-            <div className="pill-row">
+          <div className="setup-screen">
+            <div className="levels">
               {[
-                { v: '', label: 'همه' },
-                { v: 'easy', label: 'آسان' },
-                { v: 'medium', label: 'متوسط' },
-                { v: 'hard', label: 'سخت' },
-              ].map((d, idx) => (
-                <span
-                  key={d.v}
-                  className={`pill fa ${tierForIndex(idx)} ${filters.difficulty === d.v ? 'active' : ''}`}
+                { v: '', label: 'همه', color: '#19e070' },
+                { v: 'easy', label: 'آسان', color: '#19e070' },
+                { v: 'medium', label: 'متوسط', color: '#ff7518' },
+                { v: 'hard', label: 'سخت', color: '#a866e8' },
+              ].map((d) => (
+                <button
+                  key={d.v || '__all'}
+                  type="button"
+                  className="fa"
+                  style={{ ['--k' as any]: d.color } as React.CSSProperties}
+                  aria-pressed={filters.difficulty === d.v}
                   onClick={() => setFilters({ ...filters, difficulty: d.v })}
                 >
                   {d.label}
-                </span>
+                </button>
               ))}
             </div>
 
-            <div className="filter-grid">
-              <label>
-                <span className="fa">از سال (میلادی یا شمسی)</span>
+            <GenreDial
+              genres={genres}
+              value={filters.genre}
+              onChange={(g) => setFilters({ ...filters, genre: g })}
+            />
+
+            <div className="year-row">
+              <label className="year-field">
+                <span className="fa">از سال</span>
                 <input
                   type="number"
                   value={filters.yearFrom}
@@ -416,7 +414,7 @@ export default function App() {
                   placeholder="1980"
                 />
               </label>
-              <label>
+              <label className="year-field">
                 <span className="fa">تا سال</span>
                 <input
                   type="number"
@@ -425,28 +423,32 @@ export default function App() {
                   placeholder="2026"
                 />
               </label>
-              <label className="span-2">
-                <span className="fa">خواننده</span>
-                <ArtistSearch
-                  value={filters.artist}
-                  onChange={(a) => setFilters({ ...filters, artist: a })}
-                />
-              </label>
             </div>
-          </div>
 
-          <button className="neon-btn big fa" onClick={startRun} disabled={scoreTable.length === 0}>
-            ▶ شروع
-          </button>
-        </div>
+            <div className="setup-artist">
+              <ArtistSearch
+                value={filters.artist}
+                onChange={(a) => setFilters({ ...filters, artist: a })}
+              />
+            </div>
+
+            <button
+              className="start-btn fa"
+              onClick={startRun}
+              disabled={scoreTable.length === 0}
+            >
+              ▶ شروع
+            </button>
+          </div>
+        </main>
       )}
 
       {gameState === 'playing' && currentSong && !reveal && (
         <div className="game-screen">
-          <div className="top-hud">
+          <div className="game-top">
             <button
               type="button"
-              className="hud-back"
+              className="icon-btn"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -458,79 +460,58 @@ export default function App() {
             </button>
             <div className="hud-pills">
               <span className="hud-pill">Track {songIndex + 1}</span>
-              <span className="hud-pill hud-total">
-                {totalScore.toLocaleString('en-US')} pts
-              </span>
+              <span className="hud-pill">{totalScore.toLocaleString('en-US')} pts</span>
               <span className="hud-pill hud-worth">
-                {currentWorth.toLocaleString('en-US')}
+                Worth {currentWorth.toLocaleString('en-US')}
               </span>
             </div>
-            <button type="button" className="hud-end" onClick={endRun}>
+            <button type="button" className="end-btn" onClick={endRun}>
               End
             </button>
           </div>
 
-          <div className="center-stage">
-            <div className="brand-mini">mahmadi</div>
+          <h1 className="brand">mahmadi</h1>
 
-            <div className="pill-row steps-row">
-              {scoreTable.map((step, i) => {
-                const isActive = i === clipIndex;
-                const isPast = i < clipIndex;
-                return (
-                  <button
-                    key={step.step_sec}
-                    type="button"
-                    className={`pill step-pill ${tierForIndex(i)} ${isActive ? 'active' : ''} ${isPast ? 'past' : ''}`}
-                    onClick={() => extendTo(i)}
-                    disabled={i <= clipIndex}
-                  >
-                    {step.step_sec}s
-                  </button>
-                );
-              })}
-            </div>
+          <AudioVisualizer
+            clipLength={clipLength}
+            playSec={playSec}
+            allSteps={scoreTable.map((s) => s.step_sec)}
+            isPlaying={isPlaying}
+            playKey={playKey}
+            onAdvance={advanceOrGiveUp}
+          />
 
-            <AudioVisualizer
-              clipLength={clipLength}
-              allSteps={scoreTable.map((s) => s.step_sec)}
-              isPlaying={isPlaying}
-            />
-
-            <div className="play-cluster">
-              <button
-                type="button"
-                className={`play-orb ${isPlaying ? 'is-playing' : ''}`}
-                onClick={replayClip}
-                aria-label="Play"
-              >
-                <svg viewBox="0 0 24 24" className="orb-icon">
-                  {isPlaying ? (
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                  ) : (
-                    <path d="M8 5.5v13l11-6.5-11-6.5z" />
-                  )}
-                </svg>
-              </button>
-              <div className="orb-duration">{clipLength}s</div>
-            </div>
-
-            {message && (
-              <div className="toast toast-wrong fa" key={message}>
-                {message}
-              </div>
-            )}
+          <div className="player">
+            <button
+              type="button"
+              className="play-btn"
+              onClick={replayClip}
+              aria-label="Play"
+            >
+              <svg viewBox="0 0 46 52">
+                <path d={isPlaying ? PAUSE_PATH : PLAY_PATH} />
+              </svg>
+            </button>
+            <span className="play-time">{clipLength}s</span>
           </div>
 
-          <div className="bottom-bar">
+          <div className="guess-row">
             <SearchBar onSelect={handleGuess} disabled={!currentSong} />
-            <button type="button" className="skip-btn fa" onClick={skipSong}>
-              <svg viewBox="0 0 24 24" fill="currentColor" className="skip-icon">
-                <path d="M5 5l9 7-9 7V5zm10 0h3v14h-3V5z" />
-              </svg>
-              رد کردن
+            <button
+              type="button"
+              className={`skip-btn ${isLastStep ? '' : 'fa'}`}
+              onClick={advanceOrGiveUp}
+            >
+              {!isLastStep && (
+                <svg viewBox="0 0 24 24" fill="currentColor" className="skip-icon">
+                  <path d="M5 5l9 7-9 7V5zm10 0h3v14h-3V5z" />
+                </svg>
+              )}
+              {isLastStep ? 'Give up' : 'رد کردن'}
             </button>
           </div>
+
+          {message && <div className="toast fa" key={message}>{message}</div>}
         </div>
       )}
 
@@ -539,7 +520,6 @@ export default function App() {
           className={`reveal-screen ${reveal.correct ? 'is-correct' : 'is-skip'}`}
           key={reveal.key}
         >
-          <div className="reveal-glow" />
           <div className="reveal-status">
             {reveal.correct ? '✓ Correct!' : '⏭ Skipped'}
           </div>
@@ -550,9 +530,7 @@ export default function App() {
                 src={`/api/game/cover/${revealInfo.song.id}`}
                 alt=""
                 className="reveal-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
               <span className="reveal-cover-fallback">
                 {revealInfo.song.title.slice(0, 1).toUpperCase()}
@@ -574,7 +552,7 @@ export default function App() {
             </div>
           )}
 
-          <button className="neon-btn big" onClick={goNext}>
+          <button className="reveal-next-btn" onClick={goNext}>
             Next track
           </button>
         </div>
