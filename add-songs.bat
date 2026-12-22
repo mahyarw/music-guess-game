@@ -17,6 +17,11 @@ echo ========================================
 python scripts\embed_covers.py
 echo.
 echo ========================================
-echo  Done. Refresh admin panel or game.
+echo  Exporting catalog...
+echo ========================================
+python scripts\export_catalog.py
+echo.
+echo ========================================
+echo  Done. Run publish.bat to push the new songs to GitHub.
 echo ========================================
 pause
