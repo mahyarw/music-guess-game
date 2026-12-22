@@ -2,7 +2,12 @@
 cd /d "%~dp0backend"
 call .venv\Scripts\activate.bat
 echo ========================================
-echo  Importing new MP3 files...
+echo  Compressing new MP3 files...
+echo ========================================
+python scripts\compress_songs.py
+echo.
+echo ========================================
+echo  Importing MP3 metadata...
 echo ========================================
 python scripts\import_songs.py
 echo.
@@ -12,6 +17,6 @@ echo ========================================
 python scripts\embed_covers.py
 echo.
 echo ========================================
-echo  Done. Refresh the admin panel or game.
+echo  Done. Refresh admin panel or game.
 echo ========================================
 pause

@@ -102,7 +102,6 @@ export default function App() {
   };
   useEffect(() => () => clearTimers(), []);
 
-  // ✅ Handle browser back button — stay inside app and return to setup
   useEffect(() => {
     const onPop = () => {
       const audio = audioRef.current;
@@ -167,7 +166,6 @@ export default function App() {
             difficulty: desiredDifficulty || undefined,
           });
         } catch (err: any) {
-          // اگر برای سختیِ انتخابی آهنگی نبود، بدون فیلتر سختی دوباره تلاش کن
           if (!userDifficulty && desiredDifficulty) {
             song = await fetchRandomSong(baseParams);
           } else {
@@ -183,7 +181,7 @@ export default function App() {
         if (audio) {
           const filename = song.file_path.split('/').pop()!;
           const startSec = song.start_point.start_sec;
-          const initialDur = scoreTable[0]?.play_sec ?? 0.2;
+          const initialDur = scoreTable[0]?.play_sec ?? 0.3;
           audio.onloadedmetadata = () => playRange(startSec, initialDur);
           audio.src = `/audio/${encodeURIComponent(filename)}`;
           audio.load();
@@ -215,7 +213,6 @@ export default function App() {
     setReveal(null);
     setRevealInfo(null);
     setGameState('playing');
-    // push a history entry so browser Back returns to setup instead of leaving the app
     if (!history.state?.inGame) {
       history.pushState({ inGame: true }, '');
     }
@@ -224,7 +221,6 @@ export default function App() {
 
   const backToSetup = () => {
     if (history.state?.inGame) {
-      // let popstate handler do the cleanup
       history.back();
     } else {
       stopAudio();
@@ -377,7 +373,7 @@ export default function App() {
 
             <div className="filter-grid">
               <label>
-                <span className="fa">از سال</span>
+                <span className="fa">از سال (میلادی یا شمسی)</span>
                 <input
                   type="number"
                   value={filters.yearFrom}
