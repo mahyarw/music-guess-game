@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-22T17:14:52.486589Z",
+  "exported_at": "2026-12-22T18:29:08.124051Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -343,7 +343,20 @@
       "year": 2020,
       "genre": null,
       "duration_sec": 231.78,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 22.47,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 176.39,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Amirali A2 - Dashte Ghasedak.mp3",
@@ -352,7 +365,14 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 286.04,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 42.56,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Arman Miladi - Delam Az Donya Gerefte.mp3",
@@ -361,7 +381,14 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 176.3,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 14.14,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Arta - Khaterate Bad.mp3",
@@ -370,7 +397,20 @@
       "year": 2018,
       "genre": null,
       "duration_sec": 222.69,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.2,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 141.97,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Ashkan Kagan - Hood.mp3",
@@ -379,7 +419,26 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 154.51,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 21.02,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 22.18,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 99.52,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Bamdad - Sorkhi (feat. Shour).mp3",
@@ -388,16 +447,48 @@
       "year": 2019,
       "genre": "Rap/Hip Hop",
       "duration_sec": 150.1,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.28,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 21.54,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 107.12,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Ba To Yeki Na.mp3",
       "title": "Ba To Yeki Na",
       "artist": "Behzad Leito/Sepehr Khalse/Siavash Rad/Anita",
       "year": 2016,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 257.78,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 3.03,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 164.48,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Chera Rafti.mp3",
@@ -406,7 +497,20 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 257.18,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 19.69,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 118.06,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Chikar Kardi (feat. Sepehr Khalse   Heliyom).mp3",
@@ -415,16 +519,42 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 203.57,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 45.66,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Ekipam.mp3",
       "title": "Ekipam",
       "artist": "Behzad Leito/Siavash Rad",
       "year": 2016,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 210.0,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.53,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 156.45,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Harbaresho.mp3",
@@ -433,7 +563,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 187.38,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 11.51,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 135.25,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Behzad Leito - Mesle Ghablan.mp3",
@@ -442,7 +585,20 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 240.07,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 11.14,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 96.92,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Big Shaggy - Mob.mp3",
@@ -451,7 +607,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 173.74,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 5.23,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 110.56,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Big Shaggy - One More Chance.mp3",
@@ -460,7 +629,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 192.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 5.3,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 66.78,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Chvrsi - Fekr Nemikardam.mp3",
@@ -469,7 +651,20 @@
       "year": 2024,
       "genre": "R&B",
       "duration_sec": 244.77,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.97,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 151.12,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Chvrsi - Jigh.mp3",
@@ -478,7 +673,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 179.57,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 29.08,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 70.22,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Chvrsi - Keshidi Par.mp3",
@@ -487,7 +695,14 @@
       "year": 2023,
       "genre": "R&B",
       "duration_sec": 192.5,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 69.72,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dariush - Balatar.mp3",
@@ -496,7 +711,20 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 253.65,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 2.19,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 81.64,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - ADDI.mp3",
@@ -505,7 +733,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 233.67,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 125.84,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - BE KOJA RESIDI.mp3",
@@ -514,7 +749,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 216.19,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 23.16,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - Damn Things.mp3",
@@ -523,7 +765,20 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 228.41,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.5,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 21.64,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - Ghatle Amd.mp3",
@@ -532,7 +787,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 215.98,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.72,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 18.52,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - Tariktarin.mp3",
@@ -541,7 +809,20 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 202.16,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 15.29,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 133.33,
+          "difficulty": "hard",
+          "label": null,
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Dorcci - WIND.mp3",
@@ -550,7 +831,14 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 167.58,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 59.75,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Epicure - 33.mp3",
@@ -559,7 +847,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 237.4,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.37,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 60.47,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Epicure - Mast Didanet.mp3",
@@ -568,7 +869,20 @@
       "year": 2024,
       "genre": null,
       "duration_sec": 255.82,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 12.06,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 127.18,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Epicure - Tekoon Bedeh.mp3",
@@ -577,7 +891,20 @@
       "year": 2016,
       "genre": null,
       "duration_sec": 306.34,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 30.78,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 112.08,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Erfan - Dobareh.mp3",
@@ -586,7 +913,20 @@
       "year": 2024,
       "genre": null,
       "duration_sec": 243.04,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 18.11,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 80.58,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Fadaei - Bilit.mp3",
@@ -595,7 +935,20 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 338.86,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.73,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 159.26,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Farshad - Partab.mp3",
@@ -604,16 +957,30 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 224.47,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 18.24,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Gdaal - Hala Na.mp3",
       "title": "Hala Na",
       "artist": "Gdaal/Sami Beigi/Erfan/Madgal",
       "year": 2022,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 231.81,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 30.03,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/GUCCIFLAME - Azmayeshgah S3-26.mp3",
@@ -622,7 +989,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 181.21,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 18.2,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 29.65,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hichkas - Ekhtelaf.mp3",
@@ -631,7 +1011,14 @@
       "year": 2001,
       "genre": "Films/Games",
       "duration_sec": 221.02,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.3,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - Bache Mardom.mp3",
@@ -640,7 +1027,20 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 332.64,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 8.66,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 105.28,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - Bad Zaat.mp3",
@@ -649,7 +1049,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 205.58,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 2.85,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 63.9,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - Ex.mp3",
@@ -658,7 +1071,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 171.15,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.06,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 131.78,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - Gharibe.mp3",
@@ -667,7 +1093,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 227.42,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.69,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - GHORS.mp3",
@@ -676,7 +1109,20 @@
       "year": 2021,
       "genre": "Rap/Hip Hop",
       "duration_sec": 173.9,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.21,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 73.24,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Hiphopologist - Marize Ham.mp3",
@@ -685,7 +1131,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 277.21,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 25.0,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 78.74,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Ho3ein - Be Mula.mp3",
@@ -694,16 +1153,42 @@
       "year": 2022,
       "genre": "Rap/Hip Hop",
       "duration_sec": 227.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.29,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 65.41,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Ho3ein - Didgah (2).mp3",
       "title": "Didgah",
       "artist": "Ho3ein/ Epicure",
       "year": 2019,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 200.15,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 4.74,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 53.61,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Ho3ein - Didgah.mp3",
@@ -721,7 +1206,14 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 264.78,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 18.0,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Imanemun - Sarnevesht.mp3",
@@ -730,7 +1222,26 @@
       "year": 2019,
       "genre": null,
       "duration_sec": 255.27,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 6.61,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 16.39,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.24,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Isam - NAMEH II.mp3",
@@ -739,7 +1250,20 @@
       "year": 2025,
       "genre": "R&B",
       "duration_sec": 170.74,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 18.51,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 43.35,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/kixty - VAY.mp3",
@@ -748,7 +1272,26 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 160.57,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.3,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 66.93,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 123.78,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Koorosh - Befuckam.mp3",
@@ -757,7 +1300,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 300.04,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 2.58,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.46,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Koorosh - Dashte Parvaneha.mp3",
@@ -766,7 +1322,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 244.45,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.39,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 217.58,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Koorosh - Khooneye Man.mp3",
@@ -775,7 +1344,20 @@
       "year": 2026,
       "genre": "Pop",
       "duration_sec": 226.12,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 19.47,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 110.34,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Koorosh - Mage Man Mordam.mp3",
@@ -784,7 +1366,14 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 224.81,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 6.65,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Maghz CD 1 TRACK 1 (320).mp3",
@@ -793,7 +1382,20 @@
       "year": 2011,
       "genre": "Rap/Hip Hop",
       "duration_sec": 269.3,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 1.38,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 205.93,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Mehrad Hidden - Khodafez.mp3",
@@ -802,7 +1404,20 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 227.84,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 10.0,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 108.86,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Mehrad Hidden - Rock A Chock.mp3",
@@ -811,7 +1426,20 @@
       "year": 2020,
       "genre": "Rap/Hip Hop",
       "duration_sec": 357.12,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 3.37,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 90.93,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Mersad - Golo Tagarg.mp3",
@@ -820,7 +1448,20 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 162.46,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.89,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 50.78,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Navid - Abraa.mp3",
@@ -829,7 +1470,14 @@
       "year": 2020,
       "genre": "Rap/Hip Hop",
       "duration_sec": 306.57,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 93.49,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Navid - Khata.mp3",
@@ -838,7 +1486,14 @@
       "year": 2020,
       "genre": "Rap/Hip Hop",
       "duration_sec": 293.64,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 79.17,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/PapaBoyz - HeyBato.mp3",
@@ -847,7 +1502,14 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 251.85,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 28.65,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/PapaBoyz - Road 61.mp3",
@@ -856,7 +1518,14 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 249.63,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 20.4,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Parsalip - Peydashe.mp3",
@@ -865,7 +1534,20 @@
       "year": 2019,
       "genre": "R&B/Soul & Funk",
       "duration_sec": 162.9,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 12.98,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 110.69,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Paya - Tehrano Areh.mp3",
@@ -874,7 +1556,20 @@
       "year": 2017,
       "genre": "Rap/Hip Hop",
       "duration_sec": 266.14,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.0,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.22,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Poori - HELA.mp3",
@@ -883,7 +1578,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 182.07,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 30.53,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Poori - Miad Az Man Bar.mp3",
@@ -892,7 +1594,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 186.78,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 9.94,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Poori - tttpttt.mp3",
@@ -901,7 +1610,14 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 247.51,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Pouriya Adroit - WARCRAFT.mp3",
@@ -910,7 +1626,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 150.31,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.93,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 102.31,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Quf - Shak (feat. Fadaei).mp3",
@@ -919,7 +1648,20 @@
       "year": 2011,
       "genre": "Pop",
       "duration_sec": 288.29,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.3,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 9.41,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Ramtineiem - LL DANCE.mp3",
@@ -928,7 +1670,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 113.68,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 37.66,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Reza Pishro - Niloofare Abi.mp3",
@@ -937,7 +1686,14 @@
       "year": 2019,
       "genre": "Rap/Hip Hop",
       "duration_sec": 206.45,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 13.44,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Reza Pishro - Rappere Ghadimi.mp3",
@@ -946,7 +1702,14 @@
       "year": 2017,
       "genre": "Rap/Hip Hop",
       "duration_sec": 203.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 1.25,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Saaren - Har Eshghi Mimirad.mp3",
@@ -955,7 +1718,14 @@
       "year": 2025,
       "genre": "R&B",
       "duration_sec": 161.38,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.32,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Saaren - Red Rose.mp3",
@@ -964,7 +1734,14 @@
       "year": 2024,
       "genre": "Pop",
       "duration_sec": 198.06,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 136.1,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sadegh - Kalameye Oboor (feat. Ali Owj).mp3",
@@ -973,7 +1750,14 @@
       "year": 2020,
       "genre": "Rap/Hip Hop",
       "duration_sec": 252.06,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.5,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sadegh - Shaba.mp3",
@@ -982,7 +1766,14 @@
       "year": 2012,
       "genre": "Rap/Hip Hop",
       "duration_sec": 212.92,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 49.01,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sadegh - Tanhaei (feat. T-Dey).mp3",
@@ -991,7 +1782,20 @@
       "year": 2012,
       "genre": "Rap/Hip Hop",
       "duration_sec": 199.29,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 21.36,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 65.34,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sajad Shahi - Khastam.mp3",
@@ -1000,7 +1804,14 @@
       "year": 2026,
       "genre": "Rap/Hip Hop",
       "duration_sec": 199.24,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 26.06,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sami Low - Del.mp3",
@@ -1009,7 +1820,14 @@
       "year": 2023,
       "genre": "Rap/Hip Hop",
       "duration_sec": 180.22,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 6.78,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sami Low - Extasy.mp3",
@@ -1018,25 +1836,46 @@
       "year": 2022,
       "genre": "Rap/Hip Hop",
       "duration_sec": 260.05,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 48.18,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sepehr Khalse - Police.mp3",
       "title": "Police",
       "artist": "Sepehr Khalse",
       "year": 2018,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 184.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 0.12,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Shahin Najafi - 209.mp3",
       "title": "209",
       "artist": "Shahin Najafi",
       "year": 2022,
-      "genre": null,
+      "genre": "Pop",
       "duration_sec": 231.29,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 14.82,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Shahin Najafi - Fou.mp3",
@@ -1045,7 +1884,14 @@
       "year": 2017,
       "genre": "Rock",
       "duration_sec": 204.3,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 8.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sogand - Bilite Yektarafe.mp3",
@@ -1054,7 +1900,20 @@
       "year": 2015,
       "genre": "Rock",
       "duration_sec": 242.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 1.83,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 65.6,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sogand - Khune.mp3",
@@ -1063,16 +1922,36 @@
       "year": 2024,
       "genre": "Pop",
       "duration_sec": 216.32,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 59.17,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Sogand - Tehran.mp3",
       "title": "Tehran",
       "artist": "Sogand",
       "year": 2020,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 213.68,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.26,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 50.3,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/The Shah - Adhd.mp3",
@@ -1081,7 +1960,14 @@
       "year": 2024,
       "genre": "Electro",
       "duration_sec": 278.07,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 92.16,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tiem - Kare Shoma Ni (2).mp3",
@@ -1090,7 +1976,20 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 188.97,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.86,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tiem - Keshavarza.mp3",
@@ -1099,7 +1998,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 188.66,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 8.25,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tiem - Khaabe Amigh.mp3",
@@ -1108,7 +2014,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 194.48,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 152.39,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tiem - Kheily Sakhte.mp3",
@@ -1117,7 +2030,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 168.05,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 127.9,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tiem - Tuning.mp3",
@@ -1126,7 +2046,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 203.15,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 16.53,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tik Taak - Na Dige Na (feat. I.Da, Catchybeatz   Sina Mafee).mp3",
@@ -1135,7 +2062,14 @@
       "year": 2017,
       "genre": "Rap/Hip Hop",
       "duration_sec": 330.08,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 102.28,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tik Taak - Ta Hamishe (feat. Catchybeatz   Sina Mafee).mp3",
@@ -1144,7 +2078,14 @@
       "year": 2016,
       "genre": "Rap/Hip Hop",
       "duration_sec": 288.21,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 85.65,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tik_Taak_Asemoon_Hamine_feat_Catchybeatz,_Sina_Mafee_Amira.mp3",
@@ -1153,7 +2094,14 @@
       "year": 2016,
       "genre": "Rap/Hip Hop",
       "duration_sec": 261.12,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 49.27,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tlkhoon - Havasam.mp3",
@@ -1162,7 +2110,14 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 199.11,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 14.67,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Tlkhoon - NISLUV.mp3",
@@ -1171,7 +2126,14 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 210.47,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 21.54,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Vinak - Kalafe.mp3",
@@ -1180,7 +2142,14 @@
       "year": 2024,
       "genre": "Rap/Hip Hop",
       "duration_sec": 251.51,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 59.68,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Vinak - Khat.mp3",
@@ -1189,16 +2158,30 @@
       "year": 2025,
       "genre": "Rap/Hip Hop",
       "duration_sec": 192.03,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 50.26,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Wantons - Pas Man Chi.mp3",
       "title": "Pas Man Chi",
       "artist": "Wantons",
       "year": 2016,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 274.34,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 27.68,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Yadete CD 1 TRACK 1 (320).mp3",
@@ -1207,7 +2190,14 @@
       "year": 2014,
       "genre": "Rap/Hip Hop",
       "duration_sec": 276.14,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 12.56,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/Yas - Esalat.mp3",
@@ -1216,7 +2206,14 @@
       "year": 2019,
       "genre": "Rap/Hip Hop",
       "duration_sec": 330.03,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 89.7,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
     },
     {
       "file_path": "audio/یاس - Sefareshi.mp3",
@@ -1225,7 +2222,14 @@
       "year": 2022,
       "genre": "Rap/Hip Hop",
       "duration_sec": 337.06,
-      "start_points": []
+      "start_points": [
+        {
+          "start_sec": 8.64,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
     }
   ]
 }
