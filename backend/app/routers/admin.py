@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
@@ -6,6 +8,8 @@ from ..database import get_db
 from ..models import Song, StartPoint, Difficulty
 
 router = APIRouter()
+
+AUDIO_DIR = (Path(__file__).resolve().parent.parent.parent / "public" / "audio").resolve()
 
 
 class StartPointCreate(BaseModel):
@@ -134,6 +138,35 @@ def update_song(song_id: int, payload: SongUpdate, db: Session = Depends(get_db)
     }
 
 
+@router.delete("/songs/{song_id}")
+def delete_song(song_id: int, delete_file: bool = False, db: Session = Depends(get_db)):
+    """Delete song from DB (start_points cascade-deleted).
+    If delete_file=True, also removes the MP3 from public/audio/."""
+    song = db.query(Song).filter(Song.id == song_id).first()
+    if not song:
+        raise HTTPException(404, "Song not found")
+
+    file_path: Path | None = None
+    if delete_file:
+        filename = song.file_path.split("/")[-1]
+        candidate = (AUDIO_DIR / filename).resolve()
+        if str(candidate).startswith(str(AUDIO_DIR)):
+            file_path = candidate
+
+    db.delete(song)
+    db.commit()
+
+    deleted_file = False
+    if file_path and file_path.is_file():
+        try:
+            file_path.unlink()
+            deleted_file = True
+        except Exception as e:
+            print(f"[delete_song] failed to delete file: {e}")
+
+    return {"ok": True, "deleted_file": deleted_file}
+
+
 @router.post("/songs/{song_id}/start-points", response_model=StartPointOut)
 def add_start_point(song_id: int, payload: StartPointCreate, db: Session = Depends(get_db)):
     song = db.query(Song).filter(Song.id == song_id).first()
@@ -170,7 +203,6 @@ def update_start_point(sp_id: int, payload: StartPointUpdate, db: Session = Depe
         val = data["difficulty"]
         if val is None:
             raise HTTPException(400, "difficulty cannot be null")
-        # Accept both Enum and string
         if isinstance(val, Difficulty):
             sp.difficulty = val
         else:
