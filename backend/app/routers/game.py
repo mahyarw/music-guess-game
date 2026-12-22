@@ -1,20 +1,31 @@
 import math
+import random
+from pathlib import Path
+
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from mutagen.mp3 import MP3
 
 from ..database import get_db
-from ..models import Song, StartPoint, Difficulty
+from ..models import Song, StartPoint, Difficulty, User
+from ..auth import get_current_user
 
 router = APIRouter()
 
-# ---- Scoring ----
-# Pishnahad: log-based, monotonic decreasing as clip length grows
+AUDIO_DIR = (Path(__file__).resolve().parent.parent.parent / "public" / "audio").resolve()
+
 CLIP_STEPS = [0.1, 0.5, 1.0, 3.0, 5.0, 10.0, 20.0]
 MAX_SCORE = 10000
 MIN_SCORE_AT_FULL = 3500
-WRONG_GUESS_PENALTY = 500
+
+PLAY_DURATION_OVERRIDES = {0.1: 0.2}
+
+
+def play_duration(step_sec: float) -> float:
+    return PLAY_DURATION_OVERRIDES.get(step_sec, step_sec)
 
 
 def compute_score(clip_length: float) -> int:
@@ -26,7 +37,12 @@ def compute_score(clip_length: float) -> int:
     return int(round(MAX_SCORE - (MAX_SCORE - MIN_SCORE_AT_FULL) * ratio))
 
 
-# ---- Schemas ----
+def split_artists(artist_str: str) -> list[str]:
+    if not artist_str:
+        return []
+    return [a.strip() for a in artist_str.split(",") if a.strip()]
+
+
 class StartPointForGame(BaseModel):
     id: int
     start_sec: float
@@ -47,6 +63,7 @@ class SongForGame(BaseModel):
 
 class ScoreStep(BaseModel):
     step_sec: float
+    play_sec: float
     score: int
 
 
@@ -57,10 +74,27 @@ class SearchResult(BaseModel):
     year: int | None
 
 
-# ---- Endpoints ----
+class ArtistResult(BaseModel):
+    artist: str
+    song_id: int
+    song_count: int
+
+
+class SoloRunPayload(BaseModel):
+    total_score: int = Field(ge=0)
+
+
+class SoloRunOut(BaseModel):
+    total_score: int
+    new_total: int
+
+
 @router.get("/score-table", response_model=list[ScoreStep])
 def get_score_table():
-    return [{"step_sec": s, "score": compute_score(s)} for s in CLIP_STEPS]
+    return [
+        {"step_sec": s, "play_sec": play_duration(s), "score": compute_score(s)}
+        for s in CLIP_STEPS
+    ]
 
 
 @router.get("/random-song", response_model=SongForGame)
@@ -73,14 +107,13 @@ def get_random_song(
     db: Session = Depends(get_db),
 ):
     q = db.query(StartPoint).join(Song).filter(StartPoint.is_active == True)
+
     if genre:
         q = q.filter(func.lower(Song.genre) == genre.lower())
     if year_from:
         q = q.filter(Song.year >= year_from)
     if year_to:
         q = q.filter(Song.year <= year_to)
-    if artist:
-        q = q.filter(func.lower(Song.artist).contains(artist.lower()))
     if difficulty:
         try:
             d = Difficulty(difficulty)
@@ -88,9 +121,24 @@ def get_random_song(
             raise HTTPException(400, f"Invalid difficulty: {difficulty}")
         q = q.filter(StartPoint.difficulty == d)
 
-    sp = q.order_by(func.random()).first()
-    if not sp:
-        raise HTTPException(404, "No song matches filters")
+    if artist:
+        artist_lower = artist.lower()
+        # Narrow down in SQL first, then exact check per split artist
+        candidates = (
+            q.filter(func.lower(Song.artist).like(f"%{artist_lower}%")).all()
+        )
+        valid = []
+        for sp in candidates:
+            parts = [p.lower() for p in split_artists(sp.song.artist)]
+            if artist_lower in parts:
+                valid.append(sp)
+        if not valid:
+            raise HTTPException(404, "No song matches filters")
+        sp = random.choice(valid)
+    else:
+        sp = q.order_by(func.random()).first()
+        if not sp:
+            raise HTTPException(404, "No song matches filters")
 
     song = sp.song
     return {
@@ -131,7 +179,99 @@ def search_songs(
     ]
 
 
+@router.get("/search-artists", response_model=list[ArtistResult])
+def search_artists(
+    q: str = Query(..., min_length=1),
+    limit: int = 10,
+    db: Session = Depends(get_db),
+):
+    query_lower = q.lower()
+    songs = db.query(Song.id, Song.artist).all()
+
+    artist_song: dict[str, int] = {}
+    artist_name: dict[str, str] = {}
+    artist_count: dict[str, int] = {}
+
+    for song_id, artist_str in songs:
+        for a in split_artists(artist_str):
+            key = a.lower()
+            if query_lower in key:
+                if key not in artist_song:
+                    artist_song[key] = song_id
+                    artist_name[key] = a
+                artist_count[key] = artist_count.get(key, 0) + 1
+
+    items = sorted(artist_count.items(), key=lambda x: (-x[1], x[0]))[:limit]
+    return [
+        {
+            "artist": artist_name[k],
+            "song_id": artist_song[k],
+            "song_count": c,
+        }
+        for k, c in items
+    ]
+
+
 @router.get("/genres")
 def list_genres(db: Session = Depends(get_db)):
     rows = db.query(Song.genre).distinct().all()
     return [r[0] for r in rows if r[0]]
+
+
+@router.post("/save-solo-score", response_model=SoloRunOut)
+def save_solo_score(
+    payload: SoloRunPayload,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    current_user.total_score += payload.total_score
+    db.commit()
+    db.refresh(current_user)
+    return {"total_score": payload.total_score, "new_total": current_user.total_score}
+
+
+@router.get("/cover/{song_id}")
+def get_song_cover(song_id: int, db: Session = Depends(get_db)):
+    song = db.query(Song).filter(Song.id == song_id).first()
+    if not song:
+        raise HTTPException(404, "Song not found")
+
+    filename = song.file_path.split("/")[-1]
+    path = (AUDIO_DIR / filename).resolve()
+    if not str(path).startswith(str(AUDIO_DIR)) or not path.is_file():
+        raise HTTPException(404, f"Audio file not found: {filename}")
+
+    try:
+        audio = MP3(str(path))
+    except Exception as e:
+        raise HTTPException(500, f"MP3 read failed: {e}")
+
+    tags = audio.tags
+    if tags is None:
+        raise HTTPException(404, "MP3 has no ID3 tags")
+
+    apic = None
+    try:
+        apics = tags.getall("APIC")
+        if apics:
+            apic = apics[0]
+    except Exception:
+        pass
+
+    if apic is None:
+        try:
+            for k in tags.keys():
+                if str(k).startswith("APIC"):
+                    apic = tags[k]
+                    break
+        except Exception:
+            pass
+
+    if apic is None:
+        raise HTTPException(404, "No cover")
+
+    return Response(
+        content=apic.data,
+        media_type=apic.mime or "image/jpeg",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )

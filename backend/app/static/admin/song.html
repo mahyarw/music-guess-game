@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Admin - Song Detail</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
   h1 { margin-bottom: 0.25rem; }
   .meta { color: #666; margin-bottom: 1rem; }
   audio { width: 100%; margin: 1rem 0; }
@@ -29,18 +29,91 @@
   .badge.medium { background: #fef3c7; color: #92400e; }
   .badge.hard { background: #fee2e2; color: #991b1b; }
   .badge.inactive { background: #e5e7eb; color: #6b7280; text-decoration: line-through; }
-  .actions { display: flex; gap: 0.5rem; }
+  .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .preview-btn { padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #10b981; }
   .preview-btn:hover { background: #059669; }
   .seek-wrap { margin: 0.5rem 0 1rem; }
   .seek-times { display: flex; justify-content: space-between; font-family: monospace; font-size: 0.9rem; color: #444; }
   #seek-bar { width: 100%; }
+
+  .meta-edit { background: #eef6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; }
+  .meta-edit h3 { margin: 0 0 0.75rem; font-size: 1rem; color: #1e40af; }
+  .save-btn { padding: 0.5rem 1.2rem; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+  .save-btn:hover { background: #059669; }
+  .save-msg { font-size: 0.85rem; color: #059669; margin-top: 0.5rem; min-height: 1.2em; }
+  .save-msg.err { color: #dc2626; }
+
+  .nudge-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    min-width: 48px;
+  }
+  .nudge-btn:hover { background: #4f46e5; }
+  .nudge-btn:active { transform: scale(0.95); }
+
+  .inline-select {
+    padding: 0.28rem 0.45rem;
+    font-size: 0.82rem;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .inline-select.diff-easy { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+  .inline-select.diff-medium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .inline-select.diff-hard { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+  .row-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #059669;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 999;
+  }
+  .row-toast.show { opacity: 1; }
+  .row-toast.err { background: #dc2626; }
 </style>
 </head>
 <body>
   <a href="/admin">← Back to list</a>
   <h1 id="title">Loading...</h1>
   <div class="meta" id="meta"></div>
+
+  <div class="meta-edit">
+    <h3>✏️ Edit metadata</h3>
+    <div class="form-row">
+      <label>Title
+        <input type="text" id="edit-title" style="width: 220px;">
+      </label>
+      <label>Artist
+        <input type="text" id="edit-artist" style="width: 220px;">
+      </label>
+      <label>Year
+        <input type="number" id="edit-year" style="width: 90px;">
+      </label>
+      <label>Genre
+        <input type="text" id="edit-genre" placeholder="e.g. Rap, Pop" style="width: 160px;">
+      </label>
+      <button class="save-btn" id="save-meta-btn" type="button">Save</button>
+    </div>
+    <div class="save-msg" id="save-msg"></div>
+  </div>
 
   <audio id="audio" controls preload="auto"></audio>
 
@@ -54,7 +127,7 @@
 
   <div class="player-info">
     <span>Current: <span id="current-time">0.000</span>s</span>
-    <button id="mark-btn" style="padding: 0.25rem 0.75rem; font-size: 0.85rem; background: #10b981;">Mark Current Time (M)</button>
+    <button id="mark-btn" type="button" style="padding: 0.25rem 0.75rem; font-size: 0.85rem; background: #10b981;">Mark Current Time (M)</button>
   </div>
   <div class="shortcuts">
     <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> ±1s · <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> ±0.1s · <kbd>M</kbd> mark
@@ -72,20 +145,31 @@
           <option value="hard">hard</option>
         </select>
       </label>
-      <label>Label
-        <input type="text" id="label" placeholder="chorus / intro / hook" style="width:180px">
+      <label>Section
+        <select id="label">
+          <option value="">— select —</option>
+          <option value="intro">intro</option>
+          <option value="verse">verse</option>
+          <option value="hook">hook</option>
+          <option value="outro">outro</option>
+        </select>
       </label>
       <button type="submit">Add Start Point</button>
     </div>
   </form>
 
   <h3>Existing Start Points</h3>
+  <p style="color:#666; font-size:0.85rem; margin:0.25rem 0 0;">
+    Change Difficulty or Section directly from the dropdowns — it saves automatically.
+  </p>
   <table>
     <thead>
-      <tr><th>ID</th><th>Start (s)</th><th>Difficulty</th><th>Label</th><th>Status</th><th>Actions</th></tr>
+      <tr><th>ID</th><th>Start (s)</th><th>Difficulty</th><th>Section</th><th>Status</th><th>Actions</th></tr>
     </thead>
     <tbody id="sp-tbody"></tbody>
   </table>
+
+  <div class="row-toast" id="row-toast"></div>
 
 <script>
 const params = new URLSearchParams(location.search);
@@ -95,22 +179,39 @@ const currentTimeEl = document.getElementById('current-time');
 const seekBar = document.getElementById('seek-bar');
 const seekCurrent = document.getElementById('seek-current');
 const seekDuration = document.getElementById('seek-duration');
+const rowToast = document.getElementById('row-toast');
 let song = null;
 let isDragging = false;
+let toastTimer = null;
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-async function loadSong() {
-  const res = await fetch(`/api/admin/songs/${songId}`);
+function showToast(msg, isError = false) {
+  rowToast.textContent = msg;
+  rowToast.className = 'row-toast show' + (isError ? ' err' : '');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { rowToast.className = 'row-toast'; }, 1800);
+}
+
+async function loadSong(keepAudio = false) {
+  const res = await fetch(`/api/admin/songs/${songId}`, { cache: 'no-store' });
   if (!res.ok) { alert('Song not found'); return; }
   song = await res.json();
   document.getElementById('title').textContent = song.title;
   document.getElementById('meta').textContent =
     `${song.artist} · ${song.year ?? '?'} · ${song.genre ?? '?'} · ${song.duration_sec ?? '?'}s`;
-  const filename = song.file_path.split('/').pop();
-  audio.src = '/audio/' + encodeURIComponent(filename);
+
+  document.getElementById('edit-title').value = song.title || '';
+  document.getElementById('edit-artist').value = song.artist || '';
+  document.getElementById('edit-year').value = song.year ?? '';
+  document.getElementById('edit-genre').value = song.genre || '';
+
+  if (!keepAudio) {
+    const filename = song.file_path.split('/').pop();
+    audio.src = '/audio/' + encodeURIComponent(filename);
+  }
   renderStartPoints();
 }
 
@@ -118,20 +219,40 @@ function renderStartPoints() {
   const tbody = document.getElementById('sp-tbody');
   tbody.innerHTML = '';
   const sorted = [...song.start_points].sort((a, b) => a.start_sec - b.start_sec);
+  const labelOptions = ['intro', 'verse', 'hook', 'outro'];
+
   for (const sp of sorted) {
     const tr = document.createElement('tr');
     const statusBadge = sp.is_active
       ? '<span class="badge easy">active</span>'
       : '<span class="badge inactive">inactive</span>';
+
+    const labelSelect = `
+      <select class="inline-select" data-id="${sp.id}" data-field="label" data-original="${sp.label ?? ''}">
+        <option value="" ${!sp.label ? 'selected' : ''}>—</option>
+        ${labelOptions.map(o => `<option value="${o}" ${sp.label === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+    `;
+
+    const diffSelect = `
+      <select class="inline-select diff-${sp.difficulty}" data-id="${sp.id}" data-field="difficulty" data-original="${sp.difficulty}">
+        <option value="easy" ${sp.difficulty === 'easy' ? 'selected' : ''}>easy</option>
+        <option value="medium" ${sp.difficulty === 'medium' ? 'selected' : ''}>medium</option>
+        <option value="hard" ${sp.difficulty === 'hard' ? 'selected' : ''}>hard</option>
+      </select>
+    `;
+
     tr.innerHTML = `
       <td>${sp.id}</td>
       <td>${sp.start_sec.toFixed(2)}</td>
-      <td><span class="badge ${sp.difficulty}">${sp.difficulty}</span></td>
-      <td>${escapeHtml(sp.label ?? '')}</td>
+      <td>${diffSelect}</td>
+      <td>${labelSelect}</td>
       <td>${statusBadge}</td>
       <td>
         <div class="actions">
           <button class="preview-btn" data-sec="${sp.start_sec}">0.1s</button>
+          <button class="nudge-btn nudge-back" data-id="${sp.id}" data-sec="${sp.start_sec}" title="Move back 0.05s">−0.05</button>
+          <button class="nudge-btn nudge-fwd" data-id="${sp.id}" data-sec="${sp.start_sec}" title="Move forward 0.05s">+0.05</button>
           <button class="secondary toggle-btn" data-id="${sp.id}" data-active="${sp.is_active}">
             ${sp.is_active ? 'Disable' : 'Enable'}
           </button>
@@ -141,6 +262,8 @@ function renderStartPoints() {
     `;
     tbody.appendChild(tr);
   }
+
+  // Preview
   document.querySelectorAll('.preview-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       audio.currentTime = parseFloat(btn.dataset.sec);
@@ -148,24 +271,88 @@ function renderStartPoints() {
       setTimeout(() => audio.pause(), 100);
     });
   });
+
+  // Nudge
+  document.querySelectorAll('.nudge-back').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const newSec = Math.max(0, parseFloat(btn.dataset.sec) - 0.05);
+      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) });
+    });
+  });
+  document.querySelectorAll('.nudge-fwd').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const newSec = parseFloat(btn.dataset.sec) + 0.05;
+      await patchStartPoint(btn.dataset.id, { start_sec: parseFloat(newSec.toFixed(2)) });
+    });
+  });
+
+  // Inline selects
+  document.querySelectorAll('.inline-select').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      const id = sel.dataset.id;
+      const field = sel.dataset.field;
+      const value = sel.value;
+      const original = sel.dataset.original;
+      const body = {};
+      if (field === 'label') {
+        body.label = value === '' ? null : value;
+      } else {
+        body[field] = value;
+      }
+      const ok = await patchStartPoint(id, body, sel);
+      if (!ok) {
+        // revert select
+        sel.value = original;
+      }
+    });
+  });
+
+  // Toggle active
   document.querySelectorAll('.toggle-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const active = btn.dataset.active === 'true';
-      await fetch(`/api/admin/start-points/${btn.dataset.id}`, {
-        method: 'PATCH',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({is_active: !active})
-      });
-      await loadSong();
+      await patchStartPoint(btn.dataset.id, { is_active: !active });
     });
   });
+
+  // Delete
   document.querySelectorAll('.del-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       if (!confirm('Delete this start point?')) return;
-      await fetch(`/api/admin/start-points/${btn.dataset.id}`, {method: 'DELETE'});
-      await loadSong();
+      await fetch(`/api/admin/start-points/${btn.dataset.id}`, { method: 'DELETE' });
+      await loadSong(true);
     });
   });
+}
+
+async function patchStartPoint(id, body, selectEl) {
+  try {
+    const res = await fetch(`/api/admin/start-points/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      showToast('Error: ' + (err.detail || 'unknown'), true);
+      return false;
+    }
+    const updated = await res.json();
+    // update original data attr so subsequent changes compare against latest
+    if (selectEl) {
+      selectEl.dataset.original =
+        selectEl.dataset.field === 'difficulty'
+          ? updated.difficulty
+          : (updated.label ?? '');
+    }
+    showToast('Saved ✓');
+    // Re-fetch but keep audio
+    await loadSong(true);
+    return true;
+  } catch (e) {
+    showToast('Network error: ' + e.message, true);
+    return false;
+  }
 }
 
 // --- Audio events ---
@@ -177,42 +364,30 @@ audio.addEventListener('loadedmetadata', () => {
 });
 
 audio.addEventListener('timeupdate', () => {
-  if (!isDragging) {
-    seekBar.value = audio.currentTime;
-  }
-  const t = audio.currentTime.toFixed(2) + 's';
-  seekCurrent.textContent = t;
+  if (!isDragging) seekBar.value = audio.currentTime;
+  seekCurrent.textContent = audio.currentTime.toFixed(2) + 's';
   currentTimeEl.textContent = audio.currentTime.toFixed(3);
 });
 
-// --- Custom seek bar ---
 seekBar.addEventListener('mousedown', () => { isDragging = true; });
 seekBar.addEventListener('touchstart', () => { isDragging = true; });
-
 seekBar.addEventListener('input', () => {
   const t = parseFloat(seekBar.value);
   seekCurrent.textContent = t.toFixed(2) + 's';
-  if (isFinite(t) && t >= 0 && t <= audio.duration) {
-    audio.currentTime = t;
-  }
+  if (isFinite(t) && t >= 0 && t <= audio.duration) audio.currentTime = t;
 });
-
 seekBar.addEventListener('change', () => {
   const t = parseFloat(seekBar.value);
-  if (isFinite(t) && t >= 0 && t <= audio.duration) {
-    audio.currentTime = t;
-  }
+  if (isFinite(t) && t >= 0 && t <= audio.duration) audio.currentTime = t;
   isDragging = false;
 });
 
-// Mark current time button
 document.getElementById('mark-btn').addEventListener('click', () => {
   document.getElementById('start-sec').value = audio.currentTime.toFixed(2);
 });
 
-// Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
   if (e.code === 'Space') {
     e.preventDefault();
     audio.paused ? audio.play() : audio.pause();
@@ -228,26 +403,52 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Add form submit
 document.getElementById('add-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
     start_sec: parseFloat(document.getElementById('start-sec').value),
     difficulty: document.getElementById('difficulty').value,
-    label: document.getElementById('label').value.trim() || null,
+    label: document.getElementById('label').value || null,
   };
   const res = await fetch(`/api/admin/songs/${songId}/start-points`, {
     method: 'POST',
-    headers: {'Content-Type': 'application/json'},
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
-    const err = await res.json();
-    alert('Error: ' + (err.detail || 'unknown'));
+    const err = await res.json().catch(() => ({}));
+    showToast('Error: ' + (err.detail || 'unknown'), true);
     return;
   }
   document.getElementById('label').value = '';
-  await loadSong();
+  showToast('Added ✓');
+  await loadSong(true);
+});
+
+document.getElementById('save-meta-btn').addEventListener('click', async () => {
+  const msgEl = document.getElementById('save-msg');
+  const yearRaw = document.getElementById('edit-year').value;
+  const payload = {
+    title: document.getElementById('edit-title').value,
+    artist: document.getElementById('edit-artist').value,
+    genre: document.getElementById('edit-genre').value,
+    year: yearRaw === '' ? null : parseInt(yearRaw),
+  };
+  const res = await fetch(`/api/admin/songs/${songId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    msgEl.textContent = 'Error: ' + (err.detail || 'unknown');
+    msgEl.className = 'save-msg err';
+    return;
+  }
+  msgEl.textContent = '✓ Saved!';
+  msgEl.className = 'save-msg';
+  setTimeout(() => { msgEl.textContent = ''; }, 2500);
+  await loadSong(true);
 });
 
 loadSong();

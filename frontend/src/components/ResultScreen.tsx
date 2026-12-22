@@ -16,8 +16,8 @@ export default function ResultScreen({ results, totalScore, runLength, onPlayAga
       <div className="result-hero">
         <div className="result-ring" style={{ ['--pct' as any]: `${pct}%` }}>
           <div className="result-ring-inner">
-            <span className="result-score">{totalScore.toLocaleString()}</span>
-            <span className="result-max">/ {maxScore.toLocaleString()}</span>
+            <span className="result-score">{totalScore.toLocaleString('en-US')}</span>
+            <span className="result-max">/ {maxScore.toLocaleString('en-US')}</span>
           </div>
         </div>
         <h1>Run complete</h1>
@@ -35,16 +35,13 @@ export default function ResultScreen({ results, totalScore, runLength, onPlayAga
               </div>
               <div className="rc-chips">
                 <span className="chip">{r.clipLength}s heard</span>
-                {r.wrongGuesses > 0 && (
-                  <span className="chip chip-bad">-{r.wrongGuesses * 500} penalty</span>
-                )}
               </div>
             </div>
             <div className="rc-right">
               <span className={`rc-badge ${r.correct ? 'ok' : 'skip'}`}>
                 {r.correct ? '✓' : '⏭'}
               </span>
-              <span className="rc-earned">+{r.earned.toLocaleString()}</span>
+              <span className="rc-earned">+{r.earned.toLocaleString('en-US')}</span>
             </div>
           </div>
         ))}

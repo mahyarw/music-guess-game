@@ -101,7 +101,8 @@ export default function SearchBar({ onSelect, disabled }: Props) {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Name that track"
+          placeholder="نام آهنگ را بنویس"
+          className="fa-input"
           disabled={disabled}
           autoComplete="off"
         />

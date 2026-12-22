@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Song, ScoreStep, SearchResult } from './types';
+import type { Song, ScoreStep, SearchResult, ArtistResult } from './types';
 
 const api = axios.create({ baseURL: '/api/game' });
 
@@ -17,6 +17,11 @@ export async function fetchRandomSong(
 
 export async function searchSongs(q: string): Promise<SearchResult[]> {
   const { data } = await api.get<SearchResult[]>('/search-songs', { params: { q } });
+  return data;
+}
+
+export async function searchArtists(q: string): Promise<ArtistResult[]> {
+  const { data } = await api.get<ArtistResult[]>('/search-artists', { params: { q } });
   return data;
 }
 

@@ -7,4 +7,5 @@ python-multipart==0.0.12
 passlib[bcrypt]==1.7.4
 python-jose[cryptography]==3.3.0
 mutagen==1.47.0
-websockets==14.1
+websockets==14.1email-validator
+email-validator

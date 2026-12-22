@@ -12,5 +12,5 @@ body {
 }
 input, button, select {
   font-family: inherit;
-  font-size: 16px; /* جلوگیری از زوم خودکار iOS */
+  font-size: 16px;
 }

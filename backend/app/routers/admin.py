@@ -44,6 +44,13 @@ class SongOut(BaseModel):
     start_points_count: int
 
 
+class SongUpdate(BaseModel):
+    title: str | None = None
+    artist: str | None = None
+    year: int | None = None
+    genre: str | None = None
+
+
 class SongDetail(BaseModel):
     id: int
     title: str
@@ -93,6 +100,40 @@ def get_song(song_id: int, db: Session = Depends(get_db)):
     }
 
 
+@router.patch("/songs/{song_id}", response_model=SongDetail)
+def update_song(song_id: int, payload: SongUpdate, db: Session = Depends(get_db)):
+    song = db.query(Song).filter(Song.id == song_id).first()
+    if not song:
+        raise HTTPException(404, "Song not found")
+
+    data = payload.model_dump(exclude_unset=True)
+
+    if "title" in data and data["title"] and data["title"].strip():
+        song.title = data["title"].strip()
+    if "artist" in data and data["artist"] and data["artist"].strip():
+        song.artist = data["artist"].strip()
+    if "year" in data:
+        song.year = data["year"]
+    if "genre" in data:
+        if data["genre"] is None:
+            song.genre = None
+        else:
+            song.genre = data["genre"].strip() or None
+
+    db.commit()
+    db.refresh(song)
+    return {
+        "id": song.id,
+        "title": song.title,
+        "artist": song.artist,
+        "year": song.year,
+        "genre": song.genre,
+        "file_path": song.file_path,
+        "duration_sec": song.duration_sec,
+        "start_points": song.start_points,
+    }
+
+
 @router.post("/songs/{song_id}/start-points", response_model=StartPointOut)
 def add_start_point(song_id: int, payload: StartPointCreate, db: Session = Depends(get_db)):
     song = db.query(Song).filter(Song.id == song_id).first()
@@ -119,14 +160,32 @@ def update_start_point(sp_id: int, payload: StartPointUpdate, db: Session = Depe
     sp = db.query(StartPoint).filter(StartPoint.id == sp_id).first()
     if not sp:
         raise HTTPException(404, "Start point not found")
-    if payload.start_sec is not None:
-        sp.start_sec = payload.start_sec
-    if payload.difficulty is not None:
-        sp.difficulty = payload.difficulty
-    if payload.label is not None:
-        sp.label = payload.label
-    if payload.is_active is not None:
-        sp.is_active = payload.is_active
+
+    data = payload.model_dump(exclude_unset=True)
+
+    if "start_sec" in data and data["start_sec"] is not None:
+        sp.start_sec = data["start_sec"]
+
+    if "difficulty" in data:
+        val = data["difficulty"]
+        if val is None:
+            raise HTTPException(400, "difficulty cannot be null")
+        # Accept both Enum and string
+        if isinstance(val, Difficulty):
+            sp.difficulty = val
+        else:
+            try:
+                sp.difficulty = Difficulty(str(val))
+            except ValueError:
+                raise HTTPException(400, f"Invalid difficulty: {val}")
+
+    if "label" in data:
+        val = data["label"]
+        sp.label = val if val else None
+
+    if "is_active" in data and data["is_active"] is not None:
+        sp.is_active = data["is_active"]
+
     db.commit()
     db.refresh(sp)
     return sp

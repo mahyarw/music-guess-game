@@ -18,6 +18,7 @@ export interface Song {
 
 export interface ScoreStep {
   step_sec: number;
+  play_sec: number;
   score: number;
 }
 
@@ -26,6 +27,12 @@ export interface SearchResult {
   title: string;
   artist: string;
   year: number | null;
+}
+
+export interface ArtistResult {
+  artist: string;
+  song_id: number;
+  song_count: number;
 }
 
 export interface SongResult {
@@ -37,5 +44,4 @@ export interface SongResult {
   skipped: boolean;
   earned: number;
   clipLength: number;
-  wrongGuesses: number;
 }

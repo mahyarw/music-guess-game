@@ -4,42 +4,54 @@ interface Props {
   isPlaying: boolean;
 }
 
+const TRACK_START = 2;
+const TRACK_END = 98;
+
 function toPos(sec: number): number {
-  if (sec <= 0.1) return 3.5;
-  if (sec >= 30) return 98.5;
-  return 3.5 + (Math.log(sec / 0.1) / Math.log(30 / 0.1)) * 95;
+  if (sec <= 0.1) return TRACK_START;
+  if (sec >= 30) return TRACK_END;
+  return TRACK_START + (Math.log(sec / 0.1) / Math.log(30 / 0.1)) * (TRACK_END - TRACK_START);
 }
 
 export default function AudioVisualizer({ clipLength, allSteps, isPlaying }: Props) {
-  const pct = Math.min(98.5, toPos(clipLength));
+  const pct = Math.min(TRACK_END, toPos(clipLength));
+  const fillWidth = Math.max(3, pct);
 
   return (
     <div className={`viz ${isPlaying ? 'viz-live' : ''}`}>
       <div className="viz-track">
         <div className="viz-segments">
-          {allSteps.map((s, i) => (
-            <span
-              key={s}
-              className={`viz-seg ${s <= clipLength ? 'on' : ''}`}
-              style={{
-                width: `${Math.max(4, toPos(allSteps[i + 1] ?? 30) - toPos(s))}%`,
-              }}
-            />
-          ))}
+          {allSteps.map((s, i) => {
+            const left = toPos(s);
+            const right = toPos(allSteps[i + 1] ?? 30);
+            const width = Math.max(0.6, right - left);
+            return (
+              <span
+                key={s}
+                className={`viz-seg ${s <= clipLength ? 'on' : ''}`}
+                style={{ left: `${left}%`, width: `${width}%` }}
+              />
+            );
+          })}
         </div>
-        <div className="viz-fill" style={{ width: `${pct}%` }} />
+
+        <div className="viz-fill" style={{ left: 0, width: `${fillWidth}%` }} />
+
         <div className="viz-playhead" style={{ left: `${pct}%` }}>
           <span className="viz-line" />
           <span className="viz-tri" />
         </div>
+
         <span className="viz-current-float" style={{ left: `${pct}%` }}>
           {clipLength}s
         </span>
       </div>
+
       <div className="viz-ends">
-        <span>0.1s</span>
+        <span />
         <span>30s</span>
       </div>
+
       {isPlaying && (
         <div className="eq" aria-hidden="true">
           <i /><i /><i /><i />
