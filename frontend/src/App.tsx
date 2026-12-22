@@ -68,6 +68,7 @@ export default function App() {
   const pauseTimerRef = useRef<number | null>(null);
   const msgTimerRef = useRef<number | null>(null);
   const revealingRef = useRef(false);
+  const playedSongIdsRef = useRef<number[]>([]);
 
   useEffect(() => {
     fetchScoreTable().then(setScoreTable).catch(console.error);
@@ -156,23 +157,56 @@ export default function App() {
         if (filters.yearTo) baseParams.year_to = parseInt(filters.yearTo);
         if (filters.artist) baseParams.artist = filters.artist;
 
+        const excludeIds = playedSongIdsRef.current;
+        if (excludeIds.length > 0) {
+          baseParams.exclude_ids = excludeIds.join(',');
+        }
+
         const userDifficulty = filters.difficulty;
-        const desiredDifficulty = userDifficulty || pickDifficultyForIndex(index);
+        const patternDifficulty = pickDifficultyForIndex(index);
+        const desiredDifficulty = userDifficulty || patternDifficulty;
 
         let song: Song | null = null;
+
+        // Attempt 1: desired difficulty + exclude
         try {
           song = await fetchRandomSong({
             ...baseParams,
             difficulty: desiredDifficulty || undefined,
           });
         } catch (err: any) {
-          if (!userDifficulty && desiredDifficulty) {
+          if (err?.response?.status !== 404) throw err;
+        }
+
+        // Attempt 2: if auto-difficulty, try any unplayed song
+        if (!song && !userDifficulty) {
+          try {
             song = await fetchRandomSong(baseParams);
-          } else {
-            throw err;
+          } catch (err: any) {
+            if (err?.response?.status !== 404) throw err;
           }
         }
 
+        if (!song) {
+          if (index === 0) {
+            alert('هیچ آهنگی با این فیلترها پیدا نشد');
+            setGameState('setup');
+          } else {
+            if (pauseTimerRef.current) {
+              window.clearTimeout(pauseTimerRef.current);
+              pauseTimerRef.current = null;
+            }
+            const audio = audioRef.current;
+            if (audio) {
+              audio.pause();
+              audio.currentTime = 0;
+            }
+            setGameState('finished');
+          }
+          return;
+        }
+
+        playedSongIdsRef.current = [...excludeIds, song.id];
         setCurrentSong(song);
         setClipIndex(0);
         setMessage('');
@@ -207,6 +241,7 @@ export default function App() {
     clearTimers();
     stopAudio();
     revealingRef.current = false;
+    playedSongIdsRef.current = [];
     setTotalScore(0);
     setSongIndex(0);
     setResults([]);

@@ -75,7 +75,6 @@ def canonical_genre(g: str) -> str:
     return g.title()
 
 
-# ---- Cover helpers ----
 def extract_cover_bytes(path: Path) -> tuple[bytes, str] | None:
     try:
         audio = MP3(str(path))
@@ -116,7 +115,6 @@ def song_cover_bytes(song: Song) -> tuple[bytes, str] | None:
     return extract_cover_bytes(path)
 
 
-# ---- Schemas ----
 class StartPointForGame(BaseModel):
     id: int
     start_sec: float
@@ -178,8 +176,16 @@ def get_random_song(
     year_to: int | None = None,
     artist: str | None = None,
     difficulty: str | None = None,
+    exclude_ids: str | None = Query(None, description="Comma-separated song IDs to exclude"),
     db: Session = Depends(get_db),
 ):
+    exclude_set: set[int] = set()
+    if exclude_ids:
+        try:
+            exclude_set = {int(x.strip()) for x in exclude_ids.split(",") if x.strip()}
+        except ValueError:
+            pass
+
     q = db.query(StartPoint).join(Song).filter(StartPoint.is_active == True)
 
     if genre:
@@ -188,6 +194,8 @@ def get_random_song(
         q = q.filter(Song.year >= to_gregorian_year(year_from))
     if year_to is not None:
         q = q.filter(Song.year <= to_gregorian_year(year_to))
+    if exclude_set:
+        q = q.filter(~Song.id.in_(exclude_set))
     if difficulty:
         try:
             d = Difficulty(difficulty)
@@ -317,7 +325,6 @@ def get_song_cover(song_id: int, db: Session = Depends(get_db)):
     if not song:
         raise HTTPException(404, "Song not found")
 
-    # 1) Try this song's own cover
     result = song_cover_bytes(song)
     if result:
         return Response(
@@ -326,7 +333,6 @@ def get_song_cover(song_id: int, db: Session = Depends(get_db)):
             headers={"Cache-Control": "public, max-age=86400"},
         )
 
-    # 2) Fallback: another song by the same artist(s)
     my_artists = [a.lower() for a in split_artists(song.artist)]
     if my_artists:
         candidates: list[tuple[int, Song]] = []
