@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-22T14:26:58.617392Z",
+  "songs": [
+    {
+      "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
+      "title": "Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
+      "artist": "Future, Drake, Travis Scott, Loe Shimmy",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 214.05,
+      "start_points": [
+        {
+          "start_sec": 15.17,
+          "difficulty": "easy",
+          "label": "chorus",
+          "is_active": true
+        },
+        {
+          "start_sec": 57.41,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Donya - Amoo Hassan.mp3",
+      "title": "Amoo Hassan",
+      "artist": "Donya",
+      "year": 2023,
+      "genre": "pop",
+      "duration_sec": 240.41,
+      "start_points": [
+        {
+          "start_sec": 15.85,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 50.2,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Ali geramy - Vanila.mp3",
+      "title": "Vanila",
+      "artist": "Ali Geramy",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 152.03,
+      "start_points": [
+        {
+          "start_sec": 30.01,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 41.24,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/40 Golden Hits of Hayedeh CD 1 TRACK 7 (320).mp3",
+      "title": "Parishoon",
+      "artist": "Hayedeh",
+      "year": 1990,
+      "genre": "Pop",
+      "duration_sec": 451.03,
+      "start_points": [
+        {
+          "start_sec": 65.81,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 152.09,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/40 Golden Hits of Hayedeh CD 2 TRACK 1 (320).mp3",
+      "title": "Nagoo Nemiyam",
+      "artist": "Hayedeh",
+      "year": 1990,
+      "genre": "Pop",
+      "duration_sec": 388.05,
+      "start_points": [
+        {
+          "start_sec": 73.23,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 124.09,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/40 Golden Hits of Hayedeh CD 4 TRACK 8 (320).mp3",
+      "title": "Vafayeh Del",
+      "artist": "Hayedeh",
+      "year": 1990,
+      "genre": "Pop",
+      "duration_sec": 355.03,
+      "start_points": [
+        {
+          "start_sec": 72.73,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 220.49,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hayedeh - Ey Khoda.mp3",
+      "title": "Ey Khoda",
+      "artist": "Hayedeh",
+      "year": 1990,
+      "genre": "Pop",
+      "duration_sec": 320.08,
+      "start_points": [
+        {
+          "start_sec": 62.52,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 180.41,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hayedeh - Masti.mp3",
+      "title": "Masti",
+      "artist": "Hayedeh",
+      "year": 1991,
+      "genre": "Pop",
+      "duration_sec": 363.7,
+      "start_points": [
+        {
+          "start_sec": 216.8,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hayedeh - Nameh.mp3",
+      "title": "Nameh",
+      "artist": "Hayedeh",
+      "year": 1991,
+      "genre": "Pop",
+      "duration_sec": 328.8,
+      "start_points": [
+        {
+          "start_sec": 99.92,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hayedeh - Saghi.mp3",
+      "title": "Saghi",
+      "artist": "Hayedeh",
+      "year": 1990,
+      "genre": "Pop",
+      "duration_sec": 244.98,
+      "start_points": [
+        {
+          "start_sec": 35.82,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hayedeh - Soghati.mp3",
+      "title": "Soghati",
+      "artist": "Hayedeh",
+      "year": 1991,
+      "genre": "Pop",
+      "duration_sec": 369.19,
+      "start_points": [
+        {
+          "start_sec": 47.02,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 85.26,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Tiem - ATM.mp3",
+      "title": "ATM",
+      "artist": "tiem",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 211.83,
+      "start_points": [
+        {
+          "start_sec": 16.36,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 120.97,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    }
+  ]
+}
