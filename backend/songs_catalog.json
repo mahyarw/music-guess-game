@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-22T15:42:06.369969Z",
+  "exported_at": "2026-12-22T15:43:03.152292Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -304,6 +304,12 @@
           "start_sec": 1.47,
           "difficulty": "medium",
           "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 200.44,
+          "difficulty": "medium",
+          "label": null,
           "is_active": true
         }
       ]
