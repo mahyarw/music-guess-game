@@ -9,3 +9,4 @@ python-jose[cryptography]==3.3.0
 mutagen==1.47.0
 websockets==14.1email-validator
 email-validator
+imageio-ffmpeg>=0.4.9

@@ -21,7 +21,7 @@ CLIP_STEPS = [0.1, 0.5, 1.0, 3.0, 5.0, 10.0, 20.0]
 MAX_SCORE = 10000
 MIN_SCORE_AT_FULL = 3500
 
-PLAY_DURATION_OVERRIDES = {0.1: 0.2}
+PLAY_DURATION_OVERRIDES = {0.1: 0.3, 0.5: 0.7, 1.0: 1.8, 3.0: 4.0, 5.0: 7.0}
 
 
 def play_duration(step_sec: float) -> float:
@@ -43,6 +43,80 @@ def split_artists(artist_str: str) -> list[str]:
     return [a.strip() for a in artist_str.split(",") if a.strip()]
 
 
+def is_jalali_year(y: int) -> bool:
+    return 1300 <= y <= 1500
+
+
+def to_gregorian_year(y: int) -> int:
+    return y + 621 if is_jalali_year(y) else y
+
+
+GENRE_CASING = {
+    "edm": "EDM",
+    "rnb": "R&B",
+    "r&b": "R&B",
+    "hip hop": "Hip Hop",
+    "hip-hop": "Hip-Hop",
+    "k-pop": "K-Pop",
+    "kpop": "K-Pop",
+    "uk drill": "UK Drill",
+    "uk garage": "UK Garage",
+}
+
+
+def canonical_genre(g: str) -> str:
+    g = g.strip()
+    if not g:
+        return g
+    g = "/".join(p.strip() for p in g.split("/"))
+    low = g.lower()
+    if low in GENRE_CASING:
+        return GENRE_CASING[low]
+    return g.title()
+
+
+# ---- Cover helpers ----
+def extract_cover_bytes(path: Path) -> tuple[bytes, str] | None:
+    try:
+        audio = MP3(str(path))
+    except Exception:
+        return None
+    tags = audio.tags
+    if tags is None:
+        return None
+
+    apic = None
+    try:
+        apics = tags.getall("APIC")
+        if apics:
+            apic = apics[0]
+    except Exception:
+        pass
+
+    if apic is None:
+        try:
+            for k in tags.keys():
+                if str(k).startswith("APIC"):
+                    apic = tags[k]
+                    break
+        except Exception:
+            pass
+
+    if apic is None:
+        return None
+
+    return (apic.data, apic.mime or "image/jpeg")
+
+
+def song_cover_bytes(song: Song) -> tuple[bytes, str] | None:
+    filename = song.file_path.split("/")[-1]
+    path = (AUDIO_DIR / filename).resolve()
+    if not str(path).startswith(str(AUDIO_DIR)) or not path.is_file():
+        return None
+    return extract_cover_bytes(path)
+
+
+# ---- Schemas ----
 class StartPointForGame(BaseModel):
     id: int
     start_sec: float
@@ -110,10 +184,10 @@ def get_random_song(
 
     if genre:
         q = q.filter(func.lower(Song.genre) == genre.lower())
-    if year_from:
-        q = q.filter(Song.year >= year_from)
-    if year_to:
-        q = q.filter(Song.year <= year_to)
+    if year_from is not None:
+        q = q.filter(Song.year >= to_gregorian_year(year_from))
+    if year_to is not None:
+        q = q.filter(Song.year <= to_gregorian_year(year_to))
     if difficulty:
         try:
             d = Difficulty(difficulty)
@@ -123,10 +197,7 @@ def get_random_song(
 
     if artist:
         artist_lower = artist.lower()
-        # Narrow down in SQL first, then exact check per split artist
-        candidates = (
-            q.filter(func.lower(Song.artist).like(f"%{artist_lower}%")).all()
-        )
+        candidates = q.filter(func.lower(Song.artist).like(f"%{artist_lower}%")).all()
         valid = []
         for sp in candidates:
             parts = [p.lower() for p in split_artists(sp.song.artist)]
@@ -214,8 +285,18 @@ def search_artists(
 
 @router.get("/genres")
 def list_genres(db: Session = Depends(get_db)):
-    rows = db.query(Song.genre).distinct().all()
-    return [r[0] for r in rows if r[0]]
+    rows = db.query(Song.genre).all()
+    seen: dict[str, str] = {}
+    for (g,) in rows:
+        if not g:
+            continue
+        g_clean = g.strip()
+        if not g_clean:
+            continue
+        key = g_clean.lower()
+        if key not in seen:
+            seen[key] = canonical_genre(g_clean)
+    return sorted(seen.values(), key=lambda x: x.lower())
 
 
 @router.post("/save-solo-score", response_model=SoloRunOut)
@@ -236,42 +317,33 @@ def get_song_cover(song_id: int, db: Session = Depends(get_db)):
     if not song:
         raise HTTPException(404, "Song not found")
 
-    filename = song.file_path.split("/")[-1]
-    path = (AUDIO_DIR / filename).resolve()
-    if not str(path).startswith(str(AUDIO_DIR)) or not path.is_file():
-        raise HTTPException(404, f"Audio file not found: {filename}")
+    # 1) Try this song's own cover
+    result = song_cover_bytes(song)
+    if result:
+        return Response(
+            content=result[0],
+            media_type=result[1],
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
 
-    try:
-        audio = MP3(str(path))
-    except Exception as e:
-        raise HTTPException(500, f"MP3 read failed: {e}")
+    # 2) Fallback: another song by the same artist(s)
+    my_artists = [a.lower() for a in split_artists(song.artist)]
+    if my_artists:
+        candidates: list[tuple[int, Song]] = []
+        for other in db.query(Song).filter(Song.id != song.id).all():
+            other_artists = [a.lower() for a in split_artists(other.artist)]
+            if any(a in other_artists for a in my_artists):
+                prio = 0 if other.artist == song.artist else 1
+                candidates.append((prio, other))
 
-    tags = audio.tags
-    if tags is None:
-        raise HTTPException(404, "MP3 has no ID3 tags")
+        candidates.sort(key=lambda x: x[0])
+        for _, other in candidates:
+            result = song_cover_bytes(other)
+            if result:
+                return Response(
+                    content=result[0],
+                    media_type=result[1],
+                    headers={"Cache-Control": "public, max-age=86400"},
+                )
 
-    apic = None
-    try:
-        apics = tags.getall("APIC")
-        if apics:
-            apic = apics[0]
-    except Exception:
-        pass
-
-    if apic is None:
-        try:
-            for k in tags.keys():
-                if str(k).startswith("APIC"):
-                    apic = tags[k]
-                    break
-        except Exception:
-            pass
-
-    if apic is None:
-        raise HTTPException(404, "No cover")
-
-    return Response(
-        content=apic.data,
-        media_type=apic.mime or "image/jpeg",
-        headers={"Cache-Control": "public, max-age=86400"},
-    )
+    raise HTTPException(404, "No cover found")

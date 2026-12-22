@@ -15,6 +15,10 @@
   .badge.warn { background: #fef3c7; color: #92400e; }
   a { color: #2563eb; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  .badge.zero { background: #fee2e2; color: #991b1b; font-weight: 800; }
+  .badge.one  { background: #fef3c7; color: #92400e; font-weight: 800; }
+  .badge.many { background: #d1fae5; color: #065f46; font-weight: 800; }
+
   .filter-btn { padding: 0.4rem 0.8rem; border: 1px solid #ccc; background: white; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
   .filter-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
 </style>
@@ -43,9 +47,9 @@ async function load() {
   tbody.innerHTML = '';
   for (const s of songs) {
     const tr = document.createElement('tr');
-    const badge = s.start_points_count > 0
-      ? `<span class="badge ok">${s.start_points_count}</span>`
-      : `<span class="badge warn">0</span>`;
+    const c = s.start_points_count;
+    const badgeClass = c === 0 ? 'zero' : (c === 1 ? 'one' : 'many');
+    const badge = `<span class="badge ${badgeClass}">${c}</span>`;
     tr.innerHTML = `
       <td>${s.id}</td>
       <td>${escapeHtml(s.title)}</td>

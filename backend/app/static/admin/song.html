@@ -263,12 +263,12 @@ function renderStartPoints() {
     tbody.appendChild(tr);
   }
 
-  // Preview
+  // Preview (0.3s)
   document.querySelectorAll('.preview-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       audio.currentTime = parseFloat(btn.dataset.sec);
       audio.play();
-      setTimeout(() => audio.pause(), 100);
+      setTimeout(() => audio.pause(), 300);
     });
   });
 
@@ -301,7 +301,6 @@ function renderStartPoints() {
       }
       const ok = await patchStartPoint(id, body, sel);
       if (!ok) {
-        // revert select
         sel.value = original;
       }
     });
@@ -338,7 +337,6 @@ async function patchStartPoint(id, body, selectEl) {
       return false;
     }
     const updated = await res.json();
-    // update original data attr so subsequent changes compare against latest
     if (selectEl) {
       selectEl.dataset.original =
         selectEl.dataset.field === 'difficulty'
@@ -346,7 +344,6 @@ async function patchStartPoint(id, body, selectEl) {
           : (updated.label ?? '');
     }
     showToast('Saved ✓');
-    // Re-fetch but keep audio
     await loadSong(true);
     return true;
   } catch (e) {
