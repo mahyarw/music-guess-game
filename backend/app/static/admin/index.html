@@ -4,23 +4,38 @@
 <meta charset="UTF-8">
 <title>Admin - Songs</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
   h1 { margin-bottom: 1rem; }
-  .filters { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
+  .filters { margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
   th { background: #f5f5f5; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { background: #eaeaea; }
+  th.sort-active { background: #e0e7ff; }
+  .sort-arrow { font-size: 0.7rem; margin-left: 0.3rem; color: #888; }
+  th.sort-active .sort-arrow { color: #2563eb; }
   .badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.8rem; }
-  .badge.ok { background: #d1fae5; color: #065f46; }
-  .badge.warn { background: #fef3c7; color: #92400e; }
-  a { color: #2563eb; text-decoration: none; }
-  a:hover { text-decoration: underline; }
   .badge.zero { background: #fee2e2; color: #991b1b; font-weight: 800; }
   .badge.one  { background: #fef3c7; color: #92400e; font-weight: 800; }
   .badge.many { background: #d1fae5; color: #065f46; font-weight: 800; }
-
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
   .filter-btn { padding: 0.4rem 0.8rem; border: 1px solid #ccc; background: white; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
   .filter-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+  .actions-cell { white-space: nowrap; }
+  .del-btn {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 0.5rem;
+  }
+  .del-btn:hover { background: #b91c1c; }
+  .del-btn:disabled { background: #9ca3af; cursor: default; }
 </style>
 </head>
 <body>
@@ -32,24 +47,73 @@
   <table>
     <thead>
       <tr>
-        <th>#</th><th>Title</th><th>Artist</th><th>Year</th><th>Genre</th><th>Start Points</th><th></th>
+        <th class="sortable" data-sort="id">#<span class="sort-arrow"></span></th>
+        <th class="sortable" data-sort="title">Title<span class="sort-arrow"></span></th>
+        <th class="sortable" data-sort="artist">Artist<span class="sort-arrow"></span></th>
+        <th class="sortable" data-sort="year">Year<span class="sort-arrow"></span></th>
+        <th class="sortable" data-sort="genre">Genre<span class="sort-arrow"></span></th>
+        <th class="sortable" data-sort="start_points_count">Start Points<span class="sort-arrow"></span></th>
+        <th></th>
       </tr>
     </thead>
     <tbody id="tbody"></tbody>
   </table>
+
 <script>
 let currentFilter = 'all';
+let sortKey = 'id';
+let sortDir = 'asc';
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function sortSongs(songs) {
+  return [...songs].sort((a, b) => {
+    let av = a[sortKey];
+    let bv = b[sortKey];
+    const textFields = ['title', 'artist', 'genre'];
+    if (textFields.includes(sortKey)) {
+      av = (av || '').toLowerCase();
+      bv = (bv || '').toLowerCase();
+    } else if (sortKey === 'year') {
+      av = av ?? 0;
+      bv = bv ?? 0;
+    }
+    if (av < bv) return sortDir === 'asc' ? -1 : 1;
+    if (av > bv) return sortDir === 'asc' ? 1 : -1;
+    return 0;
+  });
+}
+
+function updateSortArrows() {
+  document.querySelectorAll('th.sortable').forEach(th => {
+    const active = th.dataset.sort === sortKey;
+    th.classList.toggle('sort-active', active);
+    const arrow = th.querySelector('.sort-arrow');
+    if (arrow) {
+      arrow.textContent = active ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+    }
+  });
+}
+
 async function load() {
-  const url = currentFilter === 'review' ? '/api/admin/songs?needs_review=true' : '/api/admin/songs';
+  const url = currentFilter === 'review'
+    ? '/api/admin/songs?needs_review=true'
+    : '/api/admin/songs';
   const res = await fetch(url);
   const songs = await res.json();
+  const sorted = sortSongs(songs);
+
+  updateSortArrows();
+
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = '';
-  for (const s of songs) {
-    const tr = document.createElement('tr');
+  for (const s of sorted) {
     const c = s.start_points_count;
     const badgeClass = c === 0 ? 'zero' : (c === 1 ? 'one' : 'many');
     const badge = `<span class="badge ${badgeClass}">${c}</span>`;
+    const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${s.id}</td>
       <td>${escapeHtml(s.title)}</td>
@@ -57,14 +121,57 @@ async function load() {
       <td>${s.year ?? '?'}</td>
       <td>${escapeHtml(s.genre ?? '?')}</td>
       <td>${badge}</td>
-      <td><a href="/admin/song?id=${s.id}">Edit →</a></td>
+      <td class="actions-cell">
+        <a href="/admin/song?id=${s.id}">Edit →</a>
+        <button class="del-btn" data-id="${s.id}" data-title="${escapeHtml(s.title)}">Delete</button>
+      </td>
     `;
     tbody.appendChild(tr);
   }
+
+  document.querySelectorAll('.del-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const title = btn.dataset.title;
+      if (!confirm(`Delete "${title}" from database?\n\nStart points will also be deleted.`)) return;
+      const deleteFile = confirm(
+        'Also delete the MP3 file from disk?\n\nOK = yes, delete file too\nCancel = no, keep file'
+      );
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const res = await fetch(`/api/admin/songs/${id}?delete_file=${deleteFile}`, {
+          method: 'DELETE',
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert('Error: ' + (err.detail || 'could not delete'));
+          btn.disabled = false;
+          btn.textContent = 'Delete';
+          return;
+        }
+        await load();
+      } catch (e) {
+        alert('Network error: ' + e.message);
+        btn.disabled = false;
+        btn.textContent = 'Delete';
+      }
+    });
+  });
 }
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+
+document.querySelectorAll('th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    if (sortKey === th.dataset.sort) {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortKey = th.dataset.sort;
+      sortDir = 'asc';
+    }
+    load();
+  });
+});
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -73,6 +180,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     load();
   });
 });
+
 load();
 </script>
 </body>
