@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-22T16:13:23.001676Z",
+  "exported_at": "2026-12-22T17:13:28.584591Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -313,6 +313,919 @@
           "is_active": true
         }
       ]
+    },
+    {
+      "file_path": "audio/Ali geramy - Flick Shot!.mp3",
+      "title": "Flick Shot!",
+      "artist": "Ali Geramy",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 108.04,
+      "start_points": [
+        {
+          "start_sec": 6.16,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 65.83,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Alireza Jj - Berim Baham (feat. Hoomaan).mp3",
+      "title": "Berim Baham (feat. Hoomaan)",
+      "artist": "Alireza Jj/Sijal/Sepehr Khalse/Hoomaan",
+      "year": 2020,
+      "genre": null,
+      "duration_sec": 231.78,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Amirali A2 - Dashte Ghasedak.mp3",
+      "title": "Dashte Ghasedak",
+      "artist": "Amirali A2",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 286.04,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Arman Miladi - Delam Az Donya Gerefte.mp3",
+      "title": "Delam Az Donya Gerefte",
+      "artist": "Arman Miladi, Sepehr Khalse, Hoomaan",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 176.3,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Arta - Khaterate Bad.mp3",
+      "title": "Khaterate Bad",
+      "artist": "Arta/Parsalip",
+      "year": 2018,
+      "genre": null,
+      "duration_sec": 222.69,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Ashkan Kagan - Hood.mp3",
+      "title": "Hood",
+      "artist": "Ashkan Kagan/ Hiphopologist/ Neesh Sound",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 154.51,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Bamdad - Sorkhi (feat. Shour).mp3",
+      "title": "Sorkhi (feat. Shour)",
+      "artist": "Bamdad/ SHOUR",
+      "year": 2019,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 150.1,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Ba To Yeki Na.mp3",
+      "title": "Ba To Yeki Na",
+      "artist": "Behzad Leito/Sepehr Khalse/Siavash Rad/Anita",
+      "year": 2016,
+      "genre": null,
+      "duration_sec": 257.78,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Chera Rafti.mp3",
+      "title": "Chera Rafti",
+      "artist": "Behzad Leito, Chvrsi",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 257.18,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Chikar Kardi (feat. Sepehr Khalse   Heliyom).mp3",
+      "title": "Chikar Kardi (feat. Sepehr Khalse & Heliyom)",
+      "artist": "Behzad Leito, Sijal, Sepehr Khalse, Heliyom",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 203.57,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Ekipam.mp3",
+      "title": "Ekipam",
+      "artist": "Behzad Leito/Siavash Rad",
+      "year": 2016,
+      "genre": null,
+      "duration_sec": 210.0,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Harbaresho.mp3",
+      "title": "Harbaresho",
+      "artist": "Behzad Leito, Cnjim",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 187.38,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Behzad Leito - Mesle Ghablan.mp3",
+      "title": "Mesle Ghablan",
+      "artist": "Behzad Leito, Isam, Tamara",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 240.07,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Big Shaggy - Mob.mp3",
+      "title": "Mob",
+      "artist": "Big Shaggy",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 173.74,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Big Shaggy - One More Chance.mp3",
+      "title": "One More Chance",
+      "artist": "Big Shaggy, Hatam",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 192.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Chvrsi - Fekr Nemikardam.mp3",
+      "title": "Fekr Nemikardam",
+      "artist": "Chvrsi/ Behzad Leito",
+      "year": 2024,
+      "genre": "R&B",
+      "duration_sec": 244.77,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Chvrsi - Jigh.mp3",
+      "title": "Jigh",
+      "artist": "Chvrsi, Hoomaan, Ashkan Kagan",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 179.57,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Chvrsi - Keshidi Par.mp3",
+      "title": "Keshidi Par",
+      "artist": "Chvrsi/ Saeed Dehghan",
+      "year": 2023,
+      "genre": "R&B",
+      "duration_sec": 192.5,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dariush - Balatar.mp3",
+      "title": "Balatar",
+      "artist": "Dariush",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 253.65,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - ADDI.mp3",
+      "title": "ADDI",
+      "artist": "Dorcci",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 233.67,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - BE KOJA RESIDI.mp3",
+      "title": "BE KOJA RESIDI",
+      "artist": "Dorcci",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 216.19,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - Damn Things.mp3",
+      "title": "Damn Things",
+      "artist": "Dorcci/ Ashkan Kagan",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 228.41,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - Ghatle Amd.mp3",
+      "title": "Ghatle Amd",
+      "artist": "Dorcci",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 215.98,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - Tariktarin.mp3",
+      "title": "Tariktarin",
+      "artist": "Dorcci/ Saeed Dehghan",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 202.16,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Dorcci - WIND.mp3",
+      "title": "WIND",
+      "artist": "Dorcci",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 167.58,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Epicure - 33.mp3",
+      "title": "33",
+      "artist": "Epicure, Ho3ein",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 237.4,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Epicure - Mast Didanet.mp3",
+      "title": "Mast Didanet",
+      "artist": "Epicure, Amin Aminem, Bobby Salar",
+      "year": 2024,
+      "genre": null,
+      "duration_sec": 255.82,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Epicure - Tekoon Bedeh.mp3",
+      "title": "Tekoon Bedeh",
+      "artist": "Epicure",
+      "year": 2016,
+      "genre": null,
+      "duration_sec": 306.34,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Erfan - Dobareh.mp3",
+      "title": "Dobareh",
+      "artist": "Erfan/ Morvarid",
+      "year": 2024,
+      "genre": null,
+      "duration_sec": 243.04,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Fadaei - Bilit.mp3",
+      "title": "Bilit",
+      "artist": "Fadaei",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 338.86,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Farshad - Partab.mp3",
+      "title": "Partab",
+      "artist": "Farshad",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 224.47,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Gdaal - Hala Na.mp3",
+      "title": "Hala Na",
+      "artist": "Gdaal/Sami Beigi/Erfan/Madgal",
+      "year": 2022,
+      "genre": null,
+      "duration_sec": 231.81,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/GUCCIFLAME - Azmayeshgah S3-26.mp3",
+      "title": "Azmayeshgah S3-26",
+      "artist": "GUCCIFLAME, Ashkan Kagan, Prof K",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 181.21,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hichkas - Ekhtelaf.mp3",
+      "title": "Ekhtelaf",
+      "artist": "Hichkas",
+      "year": 2001,
+      "genre": "Films/Games",
+      "duration_sec": 221.02,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Bache Mardom.mp3",
+      "title": "Bache Mardom",
+      "artist": "Hiphopologist, Erfan, Sorrybahar",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 332.64,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Bad Zaat.mp3",
+      "title": "Bad Zaat",
+      "artist": "Hiphopologist, Ashkan Kagan",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 205.58,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Ex.mp3",
+      "title": "Ex",
+      "artist": "Hiphopologist",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 171.15,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Gharibe.mp3",
+      "title": "Gharibe",
+      "artist": "Hiphopologist",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 227.42,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - GHORS.mp3",
+      "title": "GHORS",
+      "artist": "Hiphopologist, Ashkan Kagan",
+      "year": 2021,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 173.9,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Marize Ham.mp3",
+      "title": "Marize Ham",
+      "artist": "Hiphopologist, Ashkan Kagan, Sogand",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 277.21,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Ho3ein - Be Mula.mp3",
+      "title": "Be Mula",
+      "artist": "Ho3ein/Masin/Epicure",
+      "year": 2022,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 227.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Ho3ein - Didgah (2).mp3",
+      "title": "Didgah",
+      "artist": "Ho3ein/ Epicure",
+      "year": 2019,
+      "genre": null,
+      "duration_sec": 200.15,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Ho3ein - Didgah.mp3",
+      "title": "Didgah",
+      "artist": "Ho3ein",
+      "year": 2019,
+      "genre": "R&B",
+      "duration_sec": 200.15,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hoodadk4 - K4 $HIT.mp3",
+      "title": "K4 $HIT",
+      "artist": "Hoodadk4",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 264.78,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Imanemun - Sarnevesht.mp3",
+      "title": "Sarnevesht",
+      "artist": "Imanemun/Gdaal/Erfan/Madgal",
+      "year": 2019,
+      "genre": null,
+      "duration_sec": 255.27,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Isam - NAMEH II.mp3",
+      "title": "NAMEH II",
+      "artist": "Isam, Matinam",
+      "year": 2025,
+      "genre": "R&B",
+      "duration_sec": 170.74,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/kixty - VAY.mp3",
+      "title": "VAY",
+      "artist": "kixty, Mersad",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 160.57,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Koorosh - Befuckam.mp3",
+      "title": "Befuckam",
+      "artist": "Koorosh, Arta, Sami Beigi, Saaren, Arman Miladi, Mr. Mp",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 300.04,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Koorosh - Dashte Parvaneha.mp3",
+      "title": "Dashte Parvaneha",
+      "artist": "Koorosh, Sogand",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 244.45,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Koorosh - Khooneye Man.mp3",
+      "title": "Khooneye Man",
+      "artist": "Koorosh, Arta",
+      "year": 2026,
+      "genre": "Pop",
+      "duration_sec": 226.12,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Koorosh - Mage Man Mordam.mp3",
+      "title": "Mage Man Mordam",
+      "artist": "Koorosh, Gdaal, Arman Miladi, Hoomaan",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 224.81,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Maghz CD 1 TRACK 1 (320).mp3",
+      "title": "Maghz",
+      "artist": "Quf",
+      "year": 2011,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 269.3,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Mehrad Hidden - Khodafez.mp3",
+      "title": "Khodafez",
+      "artist": "Mehrad Hidden/ Sepehr Khalse",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 227.84,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Mehrad Hidden - Rock A Chock.mp3",
+      "title": "Rock A Chock",
+      "artist": "Mehrad Hidden/ Reza Pishro",
+      "year": 2020,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 357.12,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Mersad - Golo Tagarg.mp3",
+      "title": "Golo Tagarg",
+      "artist": "Mersad, Arian Dousti",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 162.46,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Navid - Abraa.mp3",
+      "title": "Abraa",
+      "artist": "Navid/Rez/Safir/Kaboos",
+      "year": 2020,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 306.57,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Navid - Khata.mp3",
+      "title": "Khata",
+      "artist": "Navid",
+      "year": 2020,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 293.64,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/PapaBoyz - HeyBato.mp3",
+      "title": "HeyBato",
+      "artist": "PapaBoyz/ Cnjim",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 251.85,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/PapaBoyz - Road 61.mp3",
+      "title": "Road 61",
+      "artist": "PapaBoyz/ Heliyom/ Moreshahin",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 249.63,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Parsalip - Peydashe.mp3",
+      "title": "Peydashe",
+      "artist": "Parsalip/Putak",
+      "year": 2019,
+      "genre": "R&B/Soul & Funk",
+      "duration_sec": 162.9,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Paya - Tehrano Areh.mp3",
+      "title": "Tehrano Areh",
+      "artist": "Paya",
+      "year": 2017,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 266.14,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Poori - HELA.mp3",
+      "title": "HELA",
+      "artist": "Poori",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 182.07,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Poori - Miad Az Man Bar.mp3",
+      "title": "Miad Az Man Bar",
+      "artist": "Poori, Behzad Leito",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 186.78,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Poori - tttpttt.mp3",
+      "title": "tttpttt",
+      "artist": "Poori",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 247.51,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Pouriya Adroit - WARCRAFT.mp3",
+      "title": "WARCRAFT",
+      "artist": "Pouriya Adroit, Big Shaggy",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 150.31,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Quf - Shak (feat. Fadaei).mp3",
+      "title": "Shak (feat. Fadaei)",
+      "artist": "Quf",
+      "year": 2011,
+      "genre": "Pop",
+      "duration_sec": 288.29,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Ramtineiem - LL DANCE.mp3",
+      "title": "LL DANCE",
+      "artist": "Ramtineiem",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 113.68,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Reza Pishro - Niloofare Abi.mp3",
+      "title": "Niloofare Abi",
+      "artist": "Reza Pishro",
+      "year": 2019,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 206.45,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Reza Pishro - Rappere Ghadimi.mp3",
+      "title": "Rappere Ghadimi",
+      "artist": "Reza Pishro",
+      "year": 2017,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 203.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Saaren - Har Eshghi Mimirad.mp3",
+      "title": "Har Eshghi Mimirad",
+      "artist": "Saaren, Arta, Arman Miladi",
+      "year": 2025,
+      "genre": "R&B",
+      "duration_sec": 161.38,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Saaren - Red Rose.mp3",
+      "title": "Red Rose",
+      "artist": "Saaren, Javad Rahmani",
+      "year": 2024,
+      "genre": "Pop",
+      "duration_sec": 198.06,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sadegh - Kalameye Oboor (feat. Ali Owj).mp3",
+      "title": "Kalameye Oboor (feat. Ali Owj)",
+      "artist": "Sadegh/Ho3ein/Reza Pishro/Ali Owj",
+      "year": 2020,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 252.06,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sadegh - Shaba.mp3",
+      "title": "Shaba",
+      "artist": "Sadegh/ Ho3ein",
+      "year": 2012,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 212.92,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sadegh - Tanhaei (feat. T-Dey).mp3",
+      "title": "Tanhaei (feat. T-Dey)",
+      "artist": "Sadegh/ Ho3ein/ T-Dey",
+      "year": 2012,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 199.29,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sajad Shahi - Khastam.mp3",
+      "title": "Khastam",
+      "artist": "Sajad Shahi, Ashkan Kagan",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 199.24,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sami Low - Del.mp3",
+      "title": "Del",
+      "artist": "Sami Low/ Raha/ The Don",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 180.22,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sami Low - Extasy.mp3",
+      "title": "Extasy",
+      "artist": "Sami Low/Raha/Koorosh/Sijal",
+      "year": 2022,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 260.05,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sepehr Khalse - Police.mp3",
+      "title": "Police",
+      "artist": "Sepehr Khalse",
+      "year": 2018,
+      "genre": null,
+      "duration_sec": 184.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Shahin Najafi - 209.mp3",
+      "title": "209",
+      "artist": "Shahin Najafi",
+      "year": 2022,
+      "genre": null,
+      "duration_sec": 231.29,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Shahin Najafi - Fou.mp3",
+      "title": "Fou",
+      "artist": "Shahin Najafi",
+      "year": 2017,
+      "genre": "Rock",
+      "duration_sec": 204.3,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sogand - Bilite Yektarafe.mp3",
+      "title": "Bilite Yektarafe",
+      "artist": "Sogand",
+      "year": 2015,
+      "genre": "Rock",
+      "duration_sec": 242.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sogand - Khune.mp3",
+      "title": "Khune",
+      "artist": "Sogand",
+      "year": 2024,
+      "genre": "Pop",
+      "duration_sec": 216.32,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Sogand - Tehran.mp3",
+      "title": "Tehran",
+      "artist": "Sogand",
+      "year": 2020,
+      "genre": null,
+      "duration_sec": 213.68,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/The Shah - Adhd.mp3",
+      "title": "Adhd",
+      "artist": "The Shah, Hand",
+      "year": 2024,
+      "genre": "Electro",
+      "duration_sec": 278.07,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tiem - Kare Shoma Ni (2).mp3",
+      "title": "Kare Shoma Ni",
+      "artist": "tiem",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 188.97,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tiem - Keshavarza.mp3",
+      "title": "Keshavarza",
+      "artist": "tiem, Sepehr Khalse",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 188.66,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tiem - Khaabe Amigh.mp3",
+      "title": "Khaabe Amigh",
+      "artist": "tiem, Salii",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 194.48,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tiem - Kheily Sakhte.mp3",
+      "title": "Kheily Sakhte",
+      "artist": "tiem",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 168.05,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tiem - Tuning.mp3",
+      "title": "Tuning",
+      "artist": "tiem, HesamTiem, Salii",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 203.15,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tik Taak - Na Dige Na (feat. I.Da, Catchybeatz   Sina Mafee).mp3",
+      "title": "Na Dige Na (feat. I.Da, Catchybeatz & Sina Mafee)",
+      "artist": "Tik Taak, I.Da, Catchybeatz, Sina Mafee",
+      "year": 2017,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 330.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tik Taak - Ta Hamishe (feat. Catchybeatz   Sina Mafee).mp3",
+      "title": "Ta Hamishe (feat. Catchybeatz & Sina Mafee)",
+      "artist": "Tik Taak, Catchybeatz, Sina Mafee",
+      "year": 2016,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 288.21,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tik_Taak_Asemoon_Hamine_feat_Catchybeatz,_Sina_Mafee_Amira.mp3",
+      "title": "Asemoon Hamine (feat. Catchybeatz, Sina Mafee & Amirali A2)",
+      "artist": "Tik Taak, Catchybeatz, Sina Mafee, Amirali A2",
+      "year": 2016,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 261.12,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tlkhoon - Havasam.mp3",
+      "title": "Havasam",
+      "artist": "Tlkhoon, Matin Fattahi",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 199.11,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Tlkhoon - NISLUV.mp3",
+      "title": "NISLUV",
+      "artist": "Tlkhoon/ Son Of Space",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 210.47,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Vinak - Kalafe.mp3",
+      "title": "Kalafe",
+      "artist": "Vinak, Ramin Tajangi",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 251.51,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Vinak - Khat.mp3",
+      "title": "Khat",
+      "artist": "Vinak",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 192.03,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Wantons - Pas Man Chi.mp3",
+      "title": "Pas Man Chi",
+      "artist": "Wantons",
+      "year": 2016,
+      "genre": null,
+      "duration_sec": 274.34,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Yadete CD 1 TRACK 1 (320).mp3",
+      "title": "Yadete",
+      "artist": "Erfan, Sogand",
+      "year": 2014,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 276.14,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Yas - Esalat.mp3",
+      "title": "Esalat",
+      "artist": "Yas",
+      "year": 2019,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 330.03,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/یاس - Sefareshi.mp3",
+      "title": "Sefareshi",
+      "artist": "یاس",
+      "year": 2022,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 337.06,
+      "start_points": []
     }
   ]
 }
