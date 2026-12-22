@@ -15,7 +15,7 @@ git pull origin main
 if errorlevel 1 (
   echo.
   echo !!! Pull failed. Check the error above.
-  echo You may need to commit local changes first (run push-all.bat).
+  echo You may need to commit local changes first, then run push-all.bat.
   pause
   exit /b 1
 )
