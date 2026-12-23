@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-23T21:52:30.670628Z",
+  "exported_at": "2026-12-23T23:36:48.460223Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -455,14 +455,32 @@
           "is_active": true
         },
         {
+          "start_sec": 0.28,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
           "start_sec": 21.54,
           "difficulty": "hard",
           "label": "verse",
           "is_active": true
         },
         {
+          "start_sec": 21.54,
+          "difficulty": "impossible",
+          "label": "verse",
+          "is_active": true
+        },
+        {
           "start_sec": 107.12,
           "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 107.12,
+          "difficulty": "impossible",
           "label": "hook",
           "is_active": true
         }
@@ -637,8 +655,20 @@
           "is_active": true
         },
         {
+          "start_sec": 5.3,
+          "difficulty": "impossible",
+          "label": "verse",
+          "is_active": true
+        },
+        {
           "start_sec": 66.78,
           "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 66.78,
+          "difficulty": "impossible",
           "label": "hook",
           "is_active": true
         }
@@ -681,8 +711,20 @@
           "is_active": true
         },
         {
+          "start_sec": 29.08,
+          "difficulty": "impossible",
+          "label": "verse",
+          "is_active": true
+        },
+        {
           "start_sec": 70.22,
           "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        },
+        {
+          "start_sec": 70.22,
+          "difficulty": "impossible",
           "label": "verse",
           "is_active": true
         }
@@ -1258,6 +1300,12 @@
           "is_active": true
         },
         {
+          "start_sec": 18.51,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
           "start_sec": 43.35,
           "difficulty": "medium",
           "label": "verse",
@@ -1370,6 +1418,12 @@
         {
           "start_sec": 6.65,
           "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 6.65,
+          "difficulty": "impossible",
           "label": "intro",
           "is_active": true
         }
@@ -1564,8 +1618,20 @@
           "is_active": true
         },
         {
+          "start_sec": 0.0,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
           "start_sec": 76.22,
           "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.22,
+          "difficulty": "impossible",
           "label": "hook",
           "is_active": true
         }
@@ -1656,8 +1722,20 @@
           "is_active": true
         },
         {
+          "start_sec": 0.3,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
           "start_sec": 9.41,
           "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 9.41,
+          "difficulty": "impossible",
           "label": "intro",
           "is_active": true
         }
@@ -1790,8 +1868,20 @@
           "is_active": true
         },
         {
+          "start_sec": 21.36,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
           "start_sec": 65.34,
           "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        },
+        {
+          "start_sec": 65.34,
+          "difficulty": "impossible",
           "label": "hook",
           "is_active": true
         }
@@ -1856,6 +1946,12 @@
         {
           "start_sec": 0.12,
           "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 0.12,
+          "difficulty": "impossible",
           "label": "intro",
           "is_active": true
         }
@@ -2122,6 +2218,12 @@
           "difficulty": "hard",
           "label": "intro",
           "is_active": true
+        },
+        {
+          "start_sec": 14.67,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
         }
       ]
     },
@@ -2136,6 +2238,12 @@
         {
           "start_sec": 21.54,
           "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 21.54,
+          "difficulty": "impossible",
           "label": "intro",
           "is_active": true
         }
@@ -2233,6 +2341,194 @@
           "start_sec": 8.64,
           "difficulty": "easy",
           "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Arta - Mituni Mage (feat. Erfan   Catchy Beatz).mp3",
+      "title": "Mituni Mage (feat. Erfan & Catchy Beatz)",
+      "artist": "Arta, Vinak, Koorosh, Erfan, Catchy Beatz",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 296.54,
+      "start_points": [
+        {
+          "start_sec": 199.16,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Behzad Leito - Ta Betoonam.mp3",
+      "title": "Ta Betoonam",
+      "artist": "Behzad Leito, Isam",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 192.71,
+      "start_points": [
+        {
+          "start_sec": 17.47,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 81.41,
+          "difficulty": "medium",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Big Shaggy - 1.6.mp3",
+      "title": "1.6",
+      "artist": "Big Shaggy, Behzad Leito",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 207.73,
+      "start_points": [
+        {
+          "start_sec": 18.29,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 93.15,
+          "difficulty": "medium",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hiphopologist - CARDI 3.mp3",
+      "title": "CARDI 3",
+      "artist": "Hiphopologist",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 333.17,
+      "start_points": [
+        {
+          "start_sec": 13.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Isam - BAZIGAR.mp3",
+      "title": "BAZIGAR",
+      "artist": "Isam, Behzad Leito, Tamara",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 240.04,
+      "start_points": [
+        {
+          "start_sec": 14.87,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Koorosh - Ba Man Beraghs.mp3",
+      "title": "Ba Man Beraghs‌",
+      "artist": "Koorosh, Saaren",
+      "year": 2026,
+      "genre": "R&B",
+      "duration_sec": 213.42,
+      "start_points": [
+        {
+          "start_sec": 137.37,
+          "difficulty": "easy",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Poobon - Miraghsidi baam.mp3",
+      "title": "Miraghsidi baam",
+      "artist": "Poobon, Behzad Leito, Isam",
+      "year": 2026,
+      "genre": "R&B",
+      "duration_sec": 195.55,
+      "start_points": [
+        {
+          "start_sec": 27.77,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Shahrad - cyclops.mp3",
+      "title": "cyclops",
+      "artist": "Shahrad",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 169.59,
+      "start_points": [
+        {
+          "start_sec": 15.51,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Sijal - Adat Nadaram (feat. Sepehr Khalse).mp3",
+      "title": "Adat Nadaram (feat. Sepehr Khalse)",
+      "artist": "Sijal, Raha, Heliyom, Koorosh, Sepehr Khalse",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 345.78,
+      "start_points": [
+        {
+          "start_sec": 15.44,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Sina Sae - Metropolitan.mp3",
+      "title": "Metropolitan",
+      "artist": "Sina Sae",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 201.09,
+      "start_points": [
+        {
+          "start_sec": 37.26,
+          "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/The Don - Ki Eshgho Yade Man Dad.mp3",
+      "title": "Ki Eshgho Yade Man Dad",
+      "artist": "The Don",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 310.65,
+      "start_points": [
+        {
+          "start_sec": 96.26,
+          "difficulty": "hard",
+          "label": "hook",
           "is_active": true
         }
       ]
