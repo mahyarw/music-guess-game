@@ -1,5 +1,6 @@
 import math
 import random
+import re
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -37,10 +38,63 @@ def compute_score(clip_length: float) -> int:
     return int(round(MAX_SCORE - (MAX_SCORE - MIN_SCORE_AT_FULL) * ratio))
 
 
-def split_artists(artist_str: str) -> list[str]:
+# ============================================================
+# Artist splitting
+# ============================================================
+# Artists whose name contains separator-like characters and must
+# NEVER be split (compared lowercase).
+_KEEP_AS_ONE = {
+    "tyler, the creator",
+    "earth, wind & fire",
+    "simon & garfunkel",
+    "hall & oates",
+    "ac/dc",
+    "guns n' roses",
+}
+
+# Separators supported:
+#   "/"   — Alireza Jj/Sijal/Sepehr Khalse/Hoomaan
+#   ","   — Arman Miladi, Sepehr Khalse, Hoomaan
+#   "&"   — Artist1 & Artist2
+#   "feat." / "ft." / "featuring" — Artist feat. Other
+_ARTIST_SPLIT_RE = re.compile(
+    r'\s*(?:/|,|&|\bfeat\.?\b|\bft\.?\b|\bfeaturing\b)\s*',
+    re.IGNORECASE,
+)
+
+
+def split_artists(artist_str: str | None) -> list[str]:
+    """Split an artist string into individual artist names.
+
+    Handles separators: '/', ',', '&', 'feat.', 'ft.', 'featuring'.
+    Strips whitespace, removes empty entries, deduplicates case-insensitively.
+    """
     if not artist_str:
         return []
-    return [a.strip() for a in artist_str.split(",") if a.strip()]
+
+    stripped = artist_str.strip()
+    if not stripped:
+        return []
+
+    # Keep well-known multi-word / multi-part artist names intact.
+    if stripped.lower() in _KEEP_AS_ONE:
+        return [stripped]
+
+    parts = _ARTIST_SPLIT_RE.split(stripped)
+
+    seen: set[str] = set()
+    result: list[str] = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        key = p.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(p)
+
+    return result
 
 
 def is_jalali_year(y: int) -> bool:
