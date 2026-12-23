@@ -19,7 +19,7 @@ class Difficulty(str, enum.Enum):
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
-
+    IMPOSSIBLE = "impossible"
 
 class RoomStatus(str, enum.Enum):
     WAITING = "waiting"

@@ -30,15 +30,17 @@ interface Reveal {
   key: number;
 }
 
-function pickDifficultyForIndex(index: number): 'easy' | 'medium' | 'hard' {
+function pickDifficultyForIndex(index: number): 'easy' | 'medium' | 'hard' | 'impossible' {
   if (index < 5) return 'easy';
   if (index < 7) return 'medium';
   if (index < 9) return 'easy';
   if (index === 9) return 'hard';
+  if (index === 10) return 'impossible';
   const r = Math.random();
-  if (r < 0.8) return 'easy';
-  if (r < 0.95) return 'medium';
-  return 'hard';
+  if (r < 0.75) return 'easy';
+  if (r < 0.90) return 'medium';
+  if (r < 0.97) return 'hard';
+  return 'impossible';
 }
 
 const PLAY_PATH = 'M4 5q0-7 6-3l32 20q4 4 0 8L10 50q-6 4-6-3z';
@@ -429,6 +431,7 @@ export default function App() {
                 { v: 'easy', label: 'آسان', color: '#19e070' },
                 { v: 'medium', label: 'متوسط', color: '#ff7518' },
                 { v: 'hard', label: 'سخت', color: '#a866e8' },
+              { v: 'impossible', label: 'غیر ممکن', color: '#ff2d55' },
               ].map((d) => (
                 <button
                   key={d.v || '__all'}

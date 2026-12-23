@@ -68,6 +68,7 @@
   .inline-select.diff-easy { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
   .inline-select.diff-medium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
   .inline-select.diff-hard { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .inline-select.diff-impossible { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
 
   .inline-input {
     width: 100px;
@@ -160,6 +161,7 @@
           <option value="easy">easy</option>
           <option value="medium" selected>medium</option>
           <option value="hard">hard</option>
+          <option value="impossible">impossible</option>
         </select>
       </label>
       <label>Section
@@ -256,6 +258,7 @@ function renderStartPoints() {
         <option value="easy" ${sp.difficulty === 'easy' ? 'selected' : ''}>easy</option>
         <option value="medium" ${sp.difficulty === 'medium' ? 'selected' : ''}>medium</option>
         <option value="hard" ${sp.difficulty === 'hard' ? 'selected' : ''}>hard</option>
+        <option value="impossible" ${sp.difficulty === 'impossible' ? 'selected' : ''}>impossible</option>
       </select>
     `;
 

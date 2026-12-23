@@ -66,6 +66,18 @@ class SongDetail(BaseModel):
     start_points: list[StartPointOut] = []
 
 
+class StartPointListItem(BaseModel):
+    id: int
+    song_id: int
+    song_title: str
+    song_artist: str
+    song_year: int | None
+    start_sec: float
+    difficulty: str
+    label: str | None
+    is_active: bool
+
+
 @router.get("/songs", response_model=list[SongOut])
 def list_songs(needs_review: bool = False, db: Session = Depends(get_db)):
     songs = db.query(Song).order_by(Song.id).all()
@@ -231,3 +243,36 @@ def delete_start_point(sp_id: int, db: Session = Depends(get_db)):
     db.delete(sp)
     db.commit()
     return {"ok": True}
+
+
+@router.get("/start-points", response_model=list[StartPointListItem])
+def list_start_points(
+    difficulty: str | None = None,   # easy | medium | hard
+    active_only: bool = False,
+    db: Session = Depends(get_db),
+):
+    q = db.query(StartPoint).join(Song, StartPoint.song_id == Song.id)
+    if difficulty:
+        try:
+            q = q.filter(StartPoint.difficulty == Difficulty(difficulty))
+        except ValueError:
+            raise HTTPException(400, f"Invalid difficulty: {difficulty}")
+    if active_only:
+        q = q.filter(StartPoint.is_active == True)
+
+    rows = q.order_by(Song.artist, Song.title, StartPoint.start_sec).all()
+    return [
+        {
+            "id": sp.id,
+            "song_id": sp.song_id,
+            "song_title": sp.song.title,
+            "song_artist": sp.song.artist,
+            "song_year": sp.song.year,
+            "start_sec": sp.start_sec,
+            "difficulty": sp.difficulty.value
+                if hasattr(sp.difficulty, "value") else str(sp.difficulty),
+            "label": sp.label,
+            "is_active": sp.is_active,
+        }
+        for sp in rows
+    ]

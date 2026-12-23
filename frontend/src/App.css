@@ -8,6 +8,7 @@
 }
 body[data-difficulty="medium"] { --c: #ff7518; --bg: #170f0a; --ink: #1c0b02; }
 body[data-difficulty="hard"]   { --c: #a866e8; --bg: #130d18; --ink: #14081f; }
+body[data-difficulty="impossible"] { --c: #ff2d55; --bg: #1a0a10; --ink: #1a0308; }
 
 body {
   background: var(--bg);

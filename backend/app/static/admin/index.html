@@ -8,7 +8,7 @@
   h1 { margin-bottom: 1rem; }
   .filters { margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+  th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; vertical-align: top; }
   th { background: #f5f5f5; }
   th.sortable { cursor: pointer; user-select: none; }
   th.sortable:hover { background: #eaeaea; }
@@ -36,6 +36,27 @@
   }
   .del-btn:hover { background: #b91c1c; }
   .del-btn:disabled { background: #9ca3af; cursor: default; }
+
+  .songs-view.hidden { display: none; }
+  .sp-view { display: none; }
+  .sp-view.active { display: block; }
+  .sub-filters { margin-bottom: 0.75rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .sub-filter-btn { padding: 0.35rem 0.75rem; border: 1px solid #ccc; background: white; border-radius: 999px; cursor: pointer; font-size: 0.85rem; }
+  .sub-filter-btn.active { background: #111827; color: white; border-color: #111827; }
+  .count-note { color: #64748b; font-size: 0.85rem; margin-bottom: 0.6rem; }
+  .badge.diff { font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.04em; }
+  .badge.diff.easy   { background: #d1fae5; color: #065f46; }
+  .badge.diff.medium { background: #ffedd5; color: #9a3412; }
+  .badge.diff.hard   { background: #ede9fe; color: #5b21b6; }
+  .badge.diff.impossible { background: #af363677; color: #ff1d1d; }
+  .start-sec { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .sp-song-title { font-weight: 600; }
+  .sp-song-meta { color: #64748b; font-size: 0.85rem; }
+  .sp-label { color: #475569; font-size: 0.85rem; }
+  .toggle-btn { padding: 0.25rem 0.6rem; font-size: 0.75rem; border-radius: 999px; border: 1px solid #ccc; cursor: pointer; background: white; }
+  .toggle-btn.on  { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .toggle-btn.off { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+  .toggle-btn:disabled { opacity: 0.6; cursor: default; }
 </style>
 </head>
 <body>
@@ -43,24 +64,54 @@
   <div class="filters">
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="review">Needs start points</button>
+    <button class="filter-btn" data-filter="start_points">Start Points</button>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th class="sortable" data-sort="id">#<span class="sort-arrow"></span></th>
-        <th class="sortable" data-sort="title">Title<span class="sort-arrow"></span></th>
-        <th class="sortable" data-sort="artist">Artist<span class="sort-arrow"></span></th>
-        <th class="sortable" data-sort="year">Year<span class="sort-arrow"></span></th>
-        <th class="sortable" data-sort="genre">Genre<span class="sort-arrow"></span></th>
-        <th class="sortable" data-sort="start_points_count">Start Points<span class="sort-arrow"></span></th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody id="tbody"></tbody>
-  </table>
+
+  <div id="songs-view" class="songs-view">
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="id">#<span class="sort-arrow"></span></th>
+          <th class="sortable" data-sort="title">Title<span class="sort-arrow"></span></th>
+          <th class="sortable" data-sort="artist">Artist<span class="sort-arrow"></span></th>
+          <th class="sortable" data-sort="year">Year<span class="sort-arrow"></span></th>
+          <th class="sortable" data-sort="genre">Genre<span class="sort-arrow"></span></th>
+          <th class="sortable" data-sort="start_points_count">Start Points<span class="sort-arrow"></span></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="sp-view" class="sp-view">
+    <div class="sub-filters">
+      <button class="sub-filter-btn active" data-diff="">All difficulties</button>
+      <button class="sub-filter-btn" data-diff="easy">Easy</button>
+      <button class="sub-filter-btn" data-diff="medium">Medium</button>
+      <button class="sub-filter-btn" data-diff="hard">Hard</button>
+      <button class="sub-filter-btn" data-diff="impossible">Impossible</button>
+    </div>
+    <div class="count-note" id="sp-count"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Song</th>
+          <th>Start (s)</th>
+          <th>Difficulty</th>
+          <th>Label</th>
+          <th>Active</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="sp-tbody"></tbody>
+    </table>
+  </div>
 
 <script>
 let currentFilter = 'all';
+let spDifficulty = '';
 let sortKey = 'id';
 let sortDir = 'asc';
 
@@ -97,7 +148,7 @@ function updateSortArrows() {
   });
 }
 
-async function load() {
+async function loadSongs() {
   const url = currentFilter === 'review'
     ? '/api/admin/songs?needs_review=true'
     : '/api/admin/songs';
@@ -150,7 +201,7 @@ async function load() {
           btn.textContent = 'Delete';
           return;
         }
-        await load();
+        await loadSongs();
       } catch (e) {
         alert('Network error: ' + e.message);
         btn.disabled = false;
@@ -158,6 +209,135 @@ async function load() {
       }
     });
   });
+}
+
+async function loadStartPoints() {
+  const url = spDifficulty
+    ? `/api/admin/start-points?difficulty=${encodeURIComponent(spDifficulty)}`
+    : '/api/admin/start-points';
+  const res = await fetch(url);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    alert('Error loading start points: ' + (err.detail || res.statusText));
+    return;
+  }
+  const items = await res.json();
+
+  const diffOrder = { easy: 0, medium: 1, hard: 2, impossible: 3 };
+    items.sort((a, b) => {
+    const da = diffOrder[(a.difficulty || '').toLowerCase()] ?? 9;
+    const db = diffOrder[(b.difficulty || '').toLowerCase()] ?? 9;
+    if (da !== db) return da - db;
+    const ka = ((a.song_artist || '') + ' ' + (a.song_title || '')).toLowerCase();
+    const kb = ((b.song_artist || '') + ' ' + (b.song_title || '')).toLowerCase();
+    return ka.localeCompare(kb);
+  });
+
+  const countEl = document.getElementById('sp-count');
+  countEl.textContent =
+    `${items.length} start point${items.length === 1 ? '' : 's'}` +
+    (spDifficulty ? ` · ${spDifficulty}` : '');
+
+  const tbody = document.getElementById('sp-tbody');
+  tbody.innerHTML = '';
+  for (const sp of items) {
+    const diff = (sp.difficulty || '').toLowerCase();
+    const diffBadge = diff
+      ? `<span class="badge diff ${diff}">${escapeHtml(diff)}</span>`
+      : '<span class="badge">?</span>';
+    const label = sp.label ? escapeHtml(sp.label) : '<span style="color:#94a3b8">—</span>';
+    const meta = escapeHtml(sp.song_artist || '') + (sp.song_year ? ` · ${sp.song_year}` : '');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${sp.id}</td>
+      <td>
+        <a href="/admin/song?id=${sp.song_id}" class="sp-song-title">${escapeHtml(sp.song_title || '')}</a>
+        <div class="sp-song-meta">${meta}</div>
+      </td>
+      <td class="start-sec">${Number(sp.start_sec).toFixed(2)}</td>
+      <td>${diffBadge}</td>
+      <td class="sp-label">${label}</td>
+      <td>
+        <button class="toggle-btn ${sp.is_active ? 'on' : 'off'}"
+                data-sp-id="${sp.id}"
+                data-active="${sp.is_active}">
+          ${sp.is_active ? 'Active' : 'Inactive'}
+        </button>
+      </td>
+      <td class="actions-cell">
+        <a href="/admin/song?id=${sp.song_id}">Edit →</a>
+        <button class="del-btn" data-sp-id="${sp.id}"
+                data-song="${escapeHtml(sp.song_title || '')}"
+                data-start="${sp.start_sec}">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  tbody.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.spId;
+      const active = btn.dataset.active === 'true';
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/start-points/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ is_active: !active }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert('Error: ' + (err.detail || 'could not update'));
+          btn.disabled = false;
+          return;
+        }
+        await loadStartPoints();
+      } catch (e) {
+        alert('Network error: ' + e.message);
+        btn.disabled = false;
+      }
+    });
+  });
+
+  tbody.querySelectorAll('.del-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.spId;
+      const song = btn.dataset.song;
+      const start = btn.dataset.start;
+      if (!confirm(`Delete start point at ${start}s of "${song}"?\n\nThis cannot be undone.`)) return;
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const res = await fetch(`/api/admin/start-points/${id}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert('Error: ' + (err.detail || 'could not delete'));
+          btn.disabled = false;
+          btn.textContent = 'Delete';
+          return;
+        }
+        await loadStartPoints();
+      } catch (e) {
+        alert('Network error: ' + e.message);
+        btn.disabled = false;
+        btn.textContent = 'Delete';
+      }
+    });
+  });
+}
+
+function showActiveView() {
+  const songsView = document.getElementById('songs-view');
+  const spView = document.getElementById('sp-view');
+  if (currentFilter === 'start_points') {
+    songsView.classList.add('hidden');
+    spView.classList.add('active');
+    loadStartPoints();
+  } else {
+    songsView.classList.remove('hidden');
+    spView.classList.remove('active');
+    loadSongs();
+  }
 }
 
 document.querySelectorAll('th.sortable').forEach(th => {
@@ -168,7 +348,7 @@ document.querySelectorAll('th.sortable').forEach(th => {
       sortKey = th.dataset.sort;
       sortDir = 'asc';
     }
-    load();
+    loadSongs();
   });
 });
 
@@ -177,11 +357,20 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset.filter;
-    load();
+    showActiveView();
   });
 });
 
-load();
+document.querySelectorAll('.sub-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sub-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    spDifficulty = btn.dataset.diff;
+    loadStartPoints();
+  });
+});
+
+showActiveView();
 </script>
 </body>
 </html>
