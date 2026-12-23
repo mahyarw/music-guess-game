@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-23T23:36:48.460223Z",
+  "exported_at": "2026-12-23T23:50:58.629242Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -341,7 +341,7 @@
       "title": "Berim Baham (feat. Hoomaan)",
       "artist": "Alireza Jj/Sijal/Sepehr Khalse/Hoomaan",
       "year": 2020,
-      "genre": null,
+      "genre": "Pop",
       "duration_sec": 231.78,
       "start_points": [
         {
@@ -395,7 +395,7 @@
       "title": "Khaterate Bad",
       "artist": "Arta/Parsalip",
       "year": 2018,
-      "genre": null,
+      "genre": "R&B",
       "duration_sec": 222.69,
       "start_points": [
         {
@@ -909,7 +909,7 @@
       "title": "Mast Didanet",
       "artist": "Epicure, Amin Aminem, Bobby Salar",
       "year": 2024,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 255.82,
       "start_points": [
         {
@@ -931,7 +931,7 @@
       "title": "Tekoon Bedeh",
       "artist": "Epicure",
       "year": 2016,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 306.34,
       "start_points": [
         {
@@ -953,7 +953,7 @@
       "title": "Dobareh",
       "artist": "Erfan/ Morvarid",
       "year": 2024,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 243.04,
       "start_points": [
         {
@@ -1262,7 +1262,7 @@
       "title": "Sarnevesht",
       "artist": "Imanemun/Gdaal/Erfan/Madgal",
       "year": 2019,
-      "genre": null,
+      "genre": "Rap/Hip Hop",
       "duration_sec": 255.27,
       "start_points": [
         {
@@ -2528,6 +2528,28 @@
         {
           "start_sec": 96.26,
           "difficulty": "hard",
+          "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Sepehr Khalse - Salibi.mp3",
+      "title": "Salibi",
+      "artist": "Sepehr Khalse",
+      "year": 2018,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 215.48,
+      "start_points": [
+        {
+          "start_sec": 21.54,
+          "difficulty": "impossible",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 155.89,
+          "difficulty": "impossible",
           "label": "hook",
           "is_active": true
         }
