@@ -625,4 +625,53 @@ main { padding: 0 16px; }
   .play-time { left: calc(50% + 64px); top: 38px; font-size: 15px; }
   .brand { font-size: 40px; }
   .skip-btn { width: 92px; font-size: 12px; }
+
+
+  /* ===== Game screen top content (compact setup replica) ===== */
+.game-top-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: -4px;
+}
+
+.game-top-content .brand-sub {
+  margin: 0;
+  font-size: 11px;
+  text-align: center;
+}
+
+.game-top-content .levels {
+  margin: 0;
+  gap: 6px;
+}
+.game-top-content .levels button {
+  height: 28px;
+  border-radius: 14px;
+  font-size: 11px;
+}
+
+.game-top-content .genre {
+  margin: 0;
+  height: 30px;
+}
+.game-top-content .dial {
+  height: 24px;
+}
+.game-top-content .dial span {
+  font-size: 11px;
+  top: 3px;
+}
+.game-top-content .dial-swap {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+/* برند کوچیک‌تر توی صفحه‌ی بازی تا جای بیشتری برای محتوا باشه */
+.game-screen .brand {
+  font-size: 28px;
+  margin: 4px 0 0;
+}
 }

@@ -163,17 +163,18 @@ export default function App() {
   }, []);
 
   const loadSong = useCallback(
-    async (index: number) => {
+    async (index: number, filterOverride?: Filters) => {
       if (fetchingRef.current) return;
       fetchingRef.current = true;
       try {
+        const f = filterOverride ?? filters;
         const baseParams: Record<string, string | number | undefined> = {};
-        if (filters.genre) baseParams.genre = filters.genre;
-        if (filters.yearFrom) baseParams.year_from = parseInt(filters.yearFrom);
-        if (filters.yearTo) baseParams.year_to = parseInt(filters.yearTo);
-        if (filters.artist) baseParams.artist = filters.artist;
+        if (f.genre) baseParams.genre = f.genre;
+        if (f.yearFrom) baseParams.year_from = parseInt(f.yearFrom);
+        if (f.yearTo) baseParams.year_to = parseInt(f.yearTo);
+        if (f.artist) baseParams.artist = f.artist;
 
-        const userDifficulty = filters.difficulty;
+        const userDifficulty = f.difficulty;
         const desiredDifficulty = userDifficulty || pickDifficultyForIndex(index);
 
         const fetchWith = async (
@@ -270,12 +271,34 @@ export default function App() {
     setResults([]);
     setReveal(null);
     setRevealInfo(null);
+    setMessage('');
     setGameState('playing');
     if (!history.state?.inGame) {
       history.pushState({ inGame: true }, '');
     }
     loadSong(0);
   };
+
+  // شروع مجدد با فیلتر جدید (از داخل صفحه‌ی بازی)
+  const restartWithFilters = useCallback(
+    (newFilters: Filters) => {
+      clearTimers();
+      stopAudio();
+      revealingRef.current = false;
+      playedSongIdsRef.current = [];
+      fetchingRef.current = false;
+      setTotalScore(0);
+      setSongIndex(0);
+      setResults([]);
+      setReveal(null);
+      setRevealInfo(null);
+      setMessage('');
+      setFilters(newFilters);
+      setGameState('playing');
+      loadSong(0, newFilters);
+    },
+    [loadSong]
+  );
 
   const backToSetup = () => {
     if (history.state?.inGame) {
@@ -413,6 +436,14 @@ export default function App() {
   const currentWorth = scoreTable[clipIndex]?.score ?? 0;
   const clipLength = scoreTable[clipIndex]?.step_sec ?? 0.1;
 
+  const difficultyOptions = [
+    { v: '', label: 'همه', color: '#19e070' },
+    { v: 'easy', label: 'آسان', color: '#19e070' },
+    { v: 'medium', label: 'متوسط', color: '#ff7518' },
+    { v: 'hard', label: 'سخت', color: '#a866e8' },
+    { v: 'impossible', label: 'غیر ممکن', color: '#ff2d55' },
+  ];
+
   return (
     <div className="app" dir="ltr">
       <audio ref={audioRef} preload="auto" />
@@ -426,13 +457,7 @@ export default function App() {
 
           <div className="setup-screen">
             <div className="levels">
-              {[
-                { v: '', label: 'همه', color: '#19e070' },
-                { v: 'easy', label: 'آسان', color: '#19e070' },
-                { v: 'medium', label: 'متوسط', color: '#ff7518' },
-                { v: 'hard', label: 'سخت', color: '#a866e8' },
-                { v: 'impossible', label: 'غیر ممکن', color: '#ff2d55' },
-              ].map((d) => (
+              {difficultyOptions.map((d) => (
                 <button
                   key={d.v || '__all'}
                   type="button"
@@ -519,6 +544,30 @@ export default function App() {
           </div>
 
           <h1 className="brand">mahmadi</h1>
+
+          <div className="game-top-content">
+
+            <div className="levels">
+              {difficultyOptions.map((d) => (
+                <button
+                  key={d.v || '__all'}
+                  type="button"
+                  className="fa"
+                  style={{ ['--k' as any]: d.color } as React.CSSProperties}
+                  aria-pressed={filters.difficulty === d.v}
+                  onClick={() => restartWithFilters({ ...filters, difficulty: d.v })}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+
+            <GenreDial
+              genres={genres}
+              value={filters.genre}
+              onChange={(g) => restartWithFilters({ ...filters, genre: g })}
+            />
+          </div>
 
           <AudioVisualizer
             clipIndex={clipIndex}
