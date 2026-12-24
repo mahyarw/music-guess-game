@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-24T08:06:30.305364Z",
+  "exported_at": "2026-12-24T08:56:56.662645Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -2551,6 +2551,160 @@
           "start_sec": 155.89,
           "difficulty": "impossible",
           "label": "hook",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/1724776068_Fadaei - Benz.mp3",
+      "title": "Benz",
+      "artist": "Fadaei",
+      "year": 2024,
+      "genre": "Hip-hop & Rap",
+      "duration_sec": 149.55,
+      "start_points": [
+        {
+          "start_sec": 0.93,
+          "difficulty": "medium",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 66.21,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/4_6008244082680271409.mp3",
+      "title": "Game Of Tehroon",
+      "artist": "Mehyad",
+      "year": 2024,
+      "genre": "Hip-hop & Rap",
+      "duration_sec": 156.0,
+      "start_points": [
+        {
+          "start_sec": 8.28,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 72.25,
+          "difficulty": "hard",
+          "label": null,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/_Unknown Artist - Kash Man Depres Nabodm - 320.mp3",
+      "title": "rap game",
+      "artist": "Reza pishro",
+      "year": 2023,
+      "genre": "Hip-hop & Rap",
+      "duration_sec": 233.27,
+      "start_points": [
+        {
+          "start_sec": 0.0,
+          "difficulty": "easy",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 103.21,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Baroone Khoon.mp3",
+      "title": "Baroone Khoon",
+      "artist": "Amin Tijay",
+      "year": 2024,
+      "genre": "Hip-hop & Rap",
+      "duration_sec": 164.83,
+      "start_points": [
+        {
+          "start_sec": 0.0,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 76.51,
+          "difficulty": "hard",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/ELM vs GUN.mp3",
+      "title": "ELM vs GUN",
+      "artist": "Hiphopologist",
+      "year": 2023,
+      "genre": "rap",
+      "duration_sec": 248.76,
+      "start_points": [
+        {
+          "start_sec": 7.96,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 62.29,
+          "difficulty": "medium",
+          "label": null,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/Hiphopologist - Ta DD Soroush (320).mp3",
+      "title": "Ta DD Soroush",
+      "artist": "Hiphopologist",
+      "year": 2026,
+      "genre": "rap",
+      "duration_sec": 192.13,
+      "start_points": [
+        {
+          "start_sec": 4.6,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 81.33,
+          "difficulty": "easy",
+          "label": "verse",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "file_path": "audio/KBMD.mp3",
+      "title": "KBMD",
+      "artist": "Gucciflame",
+      "year": 2025,
+      "genre": "Hip-hop & Rap",
+      "duration_sec": 109.32,
+      "start_points": [
+        {
+          "start_sec": 1.05,
+          "difficulty": "hard",
+          "label": "intro",
+          "is_active": true
+        },
+        {
+          "start_sec": 73.75,
+          "difficulty": "medium",
+          "label": "verse",
           "is_active": true
         }
       ]
