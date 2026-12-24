@@ -606,4 +606,22 @@ main { padding: 0 16px; }
   .play-time { left: calc(50% + 64px); top: 38px; font-size: 15px; }
   .brand { font-size: 40px; }
   .skip-btn { width: 92px; font-size: 12px; }
+
+  /* ===== Difficulty badge (current song) ===== */
+.diff-row {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 8px;
+}
+.diff-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-family: 'Space Mono', monospace;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
 }

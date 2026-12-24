@@ -412,6 +412,7 @@ export default function App() {
 
   const currentWorth = scoreTable[clipIndex]?.score ?? 0;
   const clipLength = scoreTable[clipIndex]?.step_sec ?? 0.1;
+  const currentDifficulty = currentSong?.start_point?.difficulty || 'easy';
 
   return (
     <div className="app" dir="ltr">
@@ -431,7 +432,7 @@ export default function App() {
                 { v: 'easy', label: 'آسان', color: '#19e070' },
                 { v: 'medium', label: 'متوسط', color: '#ff7518' },
                 { v: 'hard', label: 'سخت', color: '#a866e8' },
-              { v: 'impossible', label: 'غیر ممکن', color: '#ff2d55' },
+                { v: 'impossible', label: 'غیر ممکن', color: '#ff2d55' },
               ].map((d) => (
                 <button
                   key={d.v || '__all'}
@@ -519,6 +520,10 @@ export default function App() {
           </div>
 
           <h1 className="brand">mahmadi</h1>
+
+          <div className="diff-row">
+            <span className="diff-badge">{currentDifficulty.toUpperCase()}</span>
+          </div>
 
           <AudioVisualizer
             clipIndex={clipIndex}
