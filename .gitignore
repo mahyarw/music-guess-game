@@ -15,6 +15,7 @@ env/
 
 # Audio files (حتماً لازم است!)
 backend/public/audio/*.mp3
+
 backend/public/audio/*.wav
 backend/public/audio/*.flac
 backend/_local_catalog.json

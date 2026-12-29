@@ -43,26 +43,16 @@ export default function SearchBar({ onSelect, disabled }: Props) {
   }, [query]);
 
   useEffect(() => {
-    const handler = (e: MouseEvent | TouchEvent) => {
+    const handler = (e: Event) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    document.addEventListener('mousedown', handler);
-    document.addEventListener('touchstart', handler);
+    document.addEventListener('click', handler);
     return () => {
-      document.removeEventListener('mousedown', handler);
-      document.removeEventListener('touchstart', handler);
+      document.removeEventListener('click', handler);
     };
   }, []);
-
-  const select = (r: SearchResult) => {
-    onSelect(r);
-    setQuery('');
-    setOpen(false);
-    setResults([]);
-    setHighlighted(0);
-  };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') { setOpen(false); return; }
@@ -92,7 +82,7 @@ export default function SearchBar({ onSelect, disabled }: Props) {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="نام آهنگ را بنویس"
+          placeholder="اسم آهنگ یا خواننده رو بنویس (انگلیسی)"
           className="fa-input"
           disabled={disabled}
           autoComplete="off"

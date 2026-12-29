@@ -3,7 +3,7 @@ import random
 import re
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
 from sqlalchemy import func
@@ -105,17 +105,38 @@ def to_gregorian_year(y: int) -> int:
     return y + 621 if is_jalali_year(y) else y
 
 
-GENRE_CASING = {
-    "edm": "EDM",
-    "rnb": "R&B",
-    "r&b": "R&B",
-    "hip hop": "Hip Hop",
-    "hip-hop": "Hip-Hop",
-    "k-pop": "K-Pop",
-    "kpop": "K-Pop",
-    "uk drill": "UK Drill",
-    "uk garage": "UK Garage",
-}
+# Genre groups: canonical name → tuple of lowercase keywords that identify the group.
+# Any raw genre that contains one of these keywords (substring match, lowercase)
+# is mapped to the canonical name. First match wins.
+_GENRE_GROUPS: list[tuple[str, tuple[str, ...]]] = [
+    ("Hip-Hop & Rap", ("hip hop", "hip-hop", "hiphop", "rap")),
+    ("R&B",           ("r&b", "rnb")),
+    ("Electro",       ("electro", "electronic", "edm")),
+    ("Films/Games",   ("films/games", "films / games", "film/game", "soundtrack", "ost")),
+    ("Pop",           ("pop",)),
+    ("Rock",          ("rock",)),
+]
+
+
+def _genre_key(g: str) -> str:
+    """Normalize a raw genre string to a canonical key.
+    Returns '' for empty input. Unknown genres get a title-cased fallback.
+    """
+    low = (g or "").strip().lower()
+    if not low:
+        return ""
+    for canonical, keywords in _GENRE_GROUPS:
+        for kw in keywords:
+            if low == kw or kw in low:
+                return canonical
+    # Unknown genre: normalize separators and title-case
+    norm = re.sub(r"[\s/\-_&+]+", " ", low).strip()
+    return norm.title() if norm else ""
+
+
+# Backwards-compatible alias (some code may still call canonical_genre)
+def canonical_genre(g: str) -> str:
+    return _genre_key(g)
 
 
 def canonical_genre(g: str) -> str:
@@ -225,6 +246,7 @@ def get_score_table():
 
 @router.get("/random-song", response_model=SongForGame)
 def get_random_song(
+    response: Response,
     genre: str | None = None,
     year_from: int | None = None,
     year_to: int | None = None,
@@ -233,6 +255,14 @@ def get_random_song(
     exclude_ids: str | None = Query(default=None, description="Comma-separated song IDs"),
     db: Session = Depends(get_db),
 ):
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    exclude_set: set[int] = set()
+    # ... بقیه‌ی تابع بدون تغییر
+
+    
     exclude_set: set[int] = set()
 
     if exclude_ids:
@@ -246,7 +276,20 @@ def get_random_song(
     q = db.query(StartPoint).join(Song).filter(StartPoint.is_active == True)
 
     if genre:
-        q = q.filter(func.lower(Song.genre) == genre.lower())
+        target = _genre_key(genre)
+        all_db_genres = [g for (g,) in db.query(Song.genre).distinct().all() if g]
+        variants = [g for g in all_db_genres if _genre_key(g) == target]
+        if variants:
+            q = q.filter(Song.genre.in_(variants))
+        else:
+            q = q.filter(Song.id == -1)
+        target = _norm_genre(genre)
+        all_genres = [g for (g,) in db.query(Song.genre).distinct().all() if g]
+        matched_genres = [g for g in all_genres if _norm_genre(g) == target]
+        if matched_genres:
+            q = q.filter(Song.genre.in_(matched_genres))
+        else:
+            q = q.filter(Song.id == -1)
     if year_from is not None:
         q = q.filter(Song.year >= to_gregorian_year(year_from))
     if year_to is not None:
@@ -351,17 +394,14 @@ def search_artists(
 @router.get("/genres")
 def list_genres(db: Session = Depends(get_db)):
     rows = db.query(Song.genre).all()
-    seen: dict[str, str] = {}
+    seen: set[str] = set()
     for (g,) in rows:
         if not g:
             continue
-        g_clean = g.strip()
-        if not g_clean:
-            continue
-        key = g_clean.lower()
-        if key not in seen:
-            seen[key] = canonical_genre(g_clean)
-    return sorted(seen.values(), key=lambda x: x.lower())
+        key = _genre_key(g)
+        if key:
+            seen.add(key)
+    return sorted(seen, key=lambda x: x.lower())
 
 
 @router.post("/save-solo-score", response_model=SoloRunOut)

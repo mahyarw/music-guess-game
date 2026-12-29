@@ -17,7 +17,7 @@ ADMIN_DIR = APP_DIR / "static" / "admin"
 
 app = FastAPI(title="Music Guess Game")
 
-# ---- Audio streaming with Range support ----
+
 def iter_file(path: Path, start: int, length: int, chunk_size: int = 1024 * 1024):
     with open(path, "rb") as f:
         f.seek(start)
@@ -76,13 +76,11 @@ async def stream_audio(filename: str, request: Request):
     )
 
 
-# ---- Routers ----
 app.include_router(admin.router, prefix="/api/admin")
 app.include_router(game.router, prefix="/api/game")
 app.include_router(auth.router, prefix="/api/auth")
 
 
-# ---- Basic pages ----
 @app.get("/")
 async def root():
     return {"message": "Music Guess Game API", "docs": "/docs"}

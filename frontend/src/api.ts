@@ -11,7 +11,9 @@ export async function fetchScoreTable(): Promise<ScoreStep[]> {
 export async function fetchRandomSong(
   params: Record<string, string | number | undefined>
 ): Promise<Song> {
-  const { data } = await api.get<Song>('/random-song', { params });
+  const { data } = await api.get<Song>('/random-song', {
+    params: { ...params, _t: Date.now() },
+  });
   return data;
 }
 

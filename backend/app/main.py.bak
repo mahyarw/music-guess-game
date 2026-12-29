@@ -1,0 +1,143 @@
+from pathlib import Path
+import os
+import secrets
+
+from fastapi import FastAPI, Request, HTTPException, Depends, status
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+
+from .database import Base, engine, settings
+from . import models  # noqa: register models
+from .routers import admin, game, auth
+
+Base.metadata.create_all(bind=engine)
+
+APP_DIR = Path(__file__).parent
+AUDIO_DIR = (APP_DIR.parent / "public" / "audio").resolve()
+ADMIN_DIR = APP_DIR / "static" / "admin"
+FRONTEND_DIR = (APP_DIR.parent / "public" / "frontend").resolve()
+
+app = FastAPI(title="Music Guess Game")
+
+# ---- Admin HTTP Basic Auth ----
+_security = HTTPBasic()
+
+
+def _require_admin(credentials: HTTPBasicCredentials = Depends(_security)):
+    """Protect /admin and /api/admin/* with HTTP Basic Auth.
+    Credentials come from env vars ADMIN_USERNAME and ADMIN_PASSWORD.
+    If ADMIN_PASSWORD is empty/unset, admin is DISABLED (fail closed)."""
+    if not settings.ADMIN_PASSWORD:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Admin is disabled. Set ADMIN_PASSWORD env var.",
+        )
+    user_ok = secrets.compare_digest(credentials.username, settings.ADMIN_USERNAME)
+    pass_ok = secrets.compare_digest(credentials.password, settings.ADMIN_PASSWORD)
+    if not (user_ok and pass_ok):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid admin credentials",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
+
+
+# ---- Audio streaming with Range support ----
+def iter_file(path: Path, start: int, length: int, chunk_size: int = 1024 * 1024):
+    with open(path, "rb") as f:
+        f.seek(start)
+        remaining = length
+        while remaining > 0:
+            data = f.read(min(chunk_size, remaining))
+            if not data:
+                break
+            yield data
+            remaining -= len(data)
+
+
+@app.get("/audio/{filename}")
+async def stream_audio(filename: str, request: Request):
+    file_path = (AUDIO_DIR / filename).resolve()
+
+    if not str(file_path).startswith(str(AUDIO_DIR)) or not file_path.is_file():
+        raise HTTPException(status_code=404, detail="File not found")
+
+    file_size = os.path.getsize(file_path)
+    range_header = request.headers.get("Range")
+
+    if not range_header:
+        return StreamingResponse(
+            iter_file(file_path, 0, file_size),
+            media_type="audio/mpeg",
+            headers={"Accept-Ranges": "bytes", "Content-Length": str(file_size)},
+        )
+
+    try:
+        spec = range_header.replace("bytes=", "").split(",")[0]
+        start_s, end_s = spec.split("-")
+        if start_s == "":
+            suffix_len = int(end_s)
+            start = max(0, file_size - suffix_len)
+            end = file_size - 1
+        else:
+            start = int(start_s)
+            end = int(end_s) if end_s else file_size - 1
+        end = min(end, file_size - 1)
+        if start > end or start >= file_size:
+            raise ValueError
+    except Exception:
+        raise HTTPException(status_code=416, detail="Invalid Range")
+
+    length = end - start + 1
+    return StreamingResponse(
+        iter_file(file_path, start, length),
+        status_code=206,
+        media_type="audio/mpeg",
+        headers={
+            "Content-Range": f"bytes {start}-{end}/{file_size}",
+            "Accept-Ranges": "bytes",
+            "Content-Length": str(length),
+        },
+    )
+
+
+# ---- Routers ----
+# ادمین با Basic Auth محافظت می‌شود، بازی آزاد است
+app.include_router(admin.router, prefix="/api/admin", dependencies=[Depends(_require_admin)])
+app.include_router(game.router, prefix="/api/game")
+app.include_router(auth.router, prefix="/api/auth")
+
+
+# ---- Basic pages ----
+@app.get("/")
+async def root():
+    return {"message": "Music Guess Game API", "docs": "/docs"}
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+
+@app.get("/admin", dependencies=[Depends(_require_admin)])
+async def admin_index():
+    return FileResponse(
+        ADMIN_DIR / "index.html",
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate"},
+    )
+
+
+@app.get("/admin/song", dependencies=[Depends(_require_admin)])
+async def admin_song():
+    return FileResponse(
+        ADMIN_DIR / "song.html",
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate"},
+    )
+
+
+# ---- Serve built frontend (SPA) ----
+# ⚠️ باید آخرین خط باشد، وگرنه همه‌ی routeها رو می‌پوشاند
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

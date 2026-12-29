@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Database
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# Audio files (حتماً لازم است!)
+
+backend/public/audio/*.wav
+backend/public/audio/*.flac
+backend/_local_catalog.json
+
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+token.env
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads / temp
+uploads/
+tmp/
+*.tmp
