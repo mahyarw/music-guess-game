@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-29T15:51:05.257824Z",
+  "exported_at": "2026-12-29T18:59:34.058314Z",
   "songs": [
     {
       "file_path": "audio/Future - Ya Hit (feat. Drake, Travis Scott   Loe Shimmy).mp3",
@@ -2708,6 +2708,69 @@
           "is_active": true
         }
       ]
+    },
+    {
+      "file_path": "audio/Amin Tijay - Baroone Khoon (feat. Lil Deafo).mp3",
+      "title": "Baroone Khoon (feat. Lil Deafo)",
+      "artist": "Amin Tijay, Ashkan Kagan, Lil Deafo",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 164.83,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Fadaei - Benz.mp3",
+      "title": "Benz",
+      "artist": "Fadaei",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 149.52,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/GUCCIFLAME - KBMD.mp3",
+      "title": "KBMD",
+      "artist": "GUCCIFLAME, Ashkan Kagan",
+      "year": 2025,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 109.27,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - Elm vs Gun.mp3",
+      "title": "Elm vs Gun",
+      "artist": "Hiphopologist",
+      "year": 2023,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 248.79,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Hiphopologist - TA DD Soroush.mp3",
+      "title": "TA DD Soroush",
+      "artist": "Hiphopologist",
+      "year": 2026,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 192.05,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Mehyad - Game Of Tehroon.mp3",
+      "title": "Game Of Tehroon",
+      "artist": "Mehyad, Alireza AG",
+      "year": 2024,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 156.08,
+      "start_points": []
+    },
+    {
+      "file_path": "audio/Reza Pishro - Rap Game.mp3",
+      "title": "Rap Game",
+      "artist": "Reza Pishro/Ali Owj",
+      "year": 2017,
+      "genre": "Rap/Hip Hop",
+      "duration_sec": 233.27,
+      "start_points": []
     }
   ]
 }
